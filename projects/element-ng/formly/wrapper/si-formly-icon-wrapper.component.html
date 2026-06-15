@@ -1,0 +1,14 @@
+<div class="d-flex">
+  <div class="flex-1 me-2">
+    <ng-template #fieldComponent />
+  </div>
+  @if (props.icon) {
+    <div
+      class="wrapper-icon icon"
+      [style.font-size.px]="props.iconSize"
+      [siTooltip]="props.iconTooltip | translate"
+    >
+      <si-icon [icon]="props.icon" />
+    </div>
+  }
+</div>

@@ -1,0 +1,292 @@
+@use '../../variables/semantic-tokens';
+@use '../../variables/spacers';
+@use '../functions';
+@use '../variables';
+
+// ----------------------------------------------------------------------------
+// this is a drop-in replacement to bootstrap's _form-check.scss
+// there's too many differences between what BS5 does and what the design system expects
+@use 'sass:map';
+
+$form-check-size: 1rem;
+$form-radio-size: 1rem;
+$form-radio-inner-size: 0.375rem;
+$form-radio-offset: calc((#{$form-radio-size} - #{$form-radio-inner-size}) * 0.5 - 1px);
+$form-check-padding-x: map.get(spacers.$spacers, 2);
+
+$form-check-label-start: calc($form-check-size + map.get(spacers.$spacers, 4));
+
+%form-check-spacing {
+  .form-check-input {
+    margin-inline-start: calc(-1 * $form-check-label-start);
+  }
+}
+
+.form-check {
+  padding-block: map.get(spacers.$spacers, 1);
+  padding-inline-start: calc($form-check-size + map.get(spacers.$spacers, 4));
+
+  @extend %form-check-spacing;
+
+  :is(.valid-feedback, .invalid-feedback) {
+    margin-inline-start: 0;
+  }
+}
+
+.form-check-inline {
+  display: inline-block;
+  margin-inline-end: variables.$form-check-inline-margin-end;
+  @extend %form-check-spacing;
+}
+
+%form-check-base {
+  position: relative;
+  appearance: none;
+  background-color: semantic-tokens.$element-base-1;
+  border: 1px solid semantic-tokens.$element-ui-1;
+  flex-shrink: 0;
+  float: inline-start;
+
+  &:is(:hover, .hover) {
+    border-color: semantic-tokens.$element-ui-1;
+    background: semantic-tokens.$element-base-1-hover;
+  }
+
+  &:is(:active, .active) {
+    border-color: semantic-tokens.$element-action-primary-active;
+    background: semantic-tokens.$element-action-primary-active;
+  }
+
+  &:is([disabled], .disabled) {
+    border-color: semantic-tokens.$element-ui-3;
+    background-color: semantic-tokens.$element-ui-5;
+  }
+}
+
+%form-check-checkbox {
+  inline-size: $form-check-size !important; // stylelint-disable-line declaration-no-important
+  block-size: $form-check-size !important; // stylelint-disable-line declaration-no-important
+  border-radius: semantic-tokens.$element-button-radius;
+
+  &::after {
+    content: '';
+    position: absolute;
+    display: block;
+    inset-inline-start: -1px;
+    inset-block-start: -1px;
+    inline-size: $form-check-size;
+    block-size: $form-check-size;
+    mask-image: functions.escape-svg(variables.$form-check-input-checked-bg-image);
+    opacity: 0;
+  }
+
+  &:is(:checked, .checked) {
+    background-color: semantic-tokens.$element-action-primary;
+    border-color: semantic-tokens.$element-action-primary;
+
+    &:hover {
+      background-color: semantic-tokens.$element-action-primary-hover;
+      border-color: semantic-tokens.$element-action-primary-hover;
+    }
+
+    &:active {
+      background-color: semantic-tokens.$element-action-primary-active;
+      border-color: semantic-tokens.$element-action-primary-active;
+    }
+
+    &::after {
+      background-color: semantic-tokens.$element-text-inverse;
+      opacity: 1;
+    }
+
+    &[disabled] {
+      background-color: semantic-tokens.$element-ui-3;
+      border-color: semantic-tokens.$element-ui-3;
+    }
+  }
+
+  &:indeterminate {
+    background-color: semantic-tokens.$element-base-1;
+    border-color: semantic-tokens.$element-action-primary;
+
+    &::after {
+      mask-image: none;
+      background-color: semantic-tokens.$element-action-primary;
+      inline-size: 0.625rem;
+      block-size: 0.125rem;
+      opacity: 1;
+      inset-inline-start: 0.125rem;
+      inset-block-start: 0.375rem;
+    }
+
+    &:hover {
+      border-color: semantic-tokens.$element-action-primary-hover;
+
+      &::after {
+        background-color: semantic-tokens.$element-action-primary-hover;
+      }
+    }
+
+    &:disabled {
+      border-color: semantic-tokens.$element-ui-3;
+
+      &::after {
+        background-color: semantic-tokens.$element-ui-3;
+      }
+    }
+  }
+}
+
+%form-check-radio {
+  inline-size: $form-radio-size;
+  block-size: $form-radio-size;
+  border-radius: 50%;
+  inset-inline-start: 0;
+
+  &::after {
+    content: '';
+    position: absolute;
+    display: block;
+    inset-block-start: $form-radio-offset;
+    inset-inline-start: $form-radio-offset;
+    inline-size: $form-radio-inner-size;
+    block-size: $form-radio-inner-size;
+    border-radius: 50%;
+  }
+
+  &:checked {
+    border-color: semantic-tokens.$element-action-primary;
+    background-color: semantic-tokens.$element-action-primary;
+
+    &::after {
+      background-color: semantic-tokens.$element-action-primary-text;
+    }
+
+    &:hover {
+      background-color: semantic-tokens.$element-action-primary-hover;
+      border-color: semantic-tokens.$element-action-primary-hover;
+
+      &::after {
+        background-color: semantic-tokens.$element-action-primary-text;
+      }
+    }
+
+    &:active {
+      border-color: semantic-tokens.$element-action-primary-active;
+
+      &::after {
+        background-color: semantic-tokens.$element-action-primary-text;
+      }
+    }
+
+    &[disabled] {
+      border-color: semantic-tokens.$element-ui-3;
+
+      &::after {
+        background-color: semantic-tokens.$element-ui-3;
+      }
+    }
+  }
+}
+
+%form-check-label {
+  display: inline-block;
+  position: relative;
+  padding-inline-end: $form-check-padding-x;
+  color: semantic-tokens.$element-text-primary;
+}
+
+.form-check-input {
+  @extend %form-check-base;
+
+  ~ .form-check-label {
+    @extend %form-check-label;
+  }
+
+  &[disabled] ~ .form-check-label {
+    color: semantic-tokens.$element-text-disabled;
+  }
+
+  &:is([type='checkbox'], .si-form-checkbox) {
+    @extend %form-check-checkbox;
+  }
+
+  &[type='radio'] {
+    @extend %form-check-radio;
+  }
+}
+
+// button group
+.btn-group label:has(.btn-check) {
+  position: relative;
+
+  .btn-check {
+    inset: 0;
+    z-index: 3;
+    cursor: pointer;
+    opacity: 0;
+    clip: auto;
+    pointer-events: all;
+  }
+}
+
+.btn-check {
+  position: absolute;
+  clip: rect(0, 0, 0, 0);
+  pointer-events: none;
+
+  &:is([disabled], :disabled) {
+    + .btn {
+      pointer-events: none;
+      filter: none;
+      color: semantic-tokens.$element-text-disabled;
+    }
+  }
+}
+
+.ngx-datatable {
+  .datatable-checkbox {
+    inline-size: $form-check-size !important; // stylelint-disable-line declaration-no-important
+    block-size: $form-check-size !important; // stylelint-disable-line declaration-no-important
+    inset-block-start: 0.0625rem !important; // stylelint-disable-line declaration-no-important
+
+    input[type='checkbox'] {
+      @extend %form-check-base;
+      @extend %form-check-checkbox;
+    }
+  }
+
+  .datatable-body .datatable-checkbox {
+    inset-block-start: 0.1875rem !important; // stylelint-disable-line declaration-no-important
+  }
+}
+
+formly-field-multicheckbox {
+  input[type='checkbox'] {
+    @extend %form-check-base;
+    @extend %form-check-checkbox;
+
+    ~ label {
+      @extend %form-check-label;
+    }
+
+    &[disabled] ~ label {
+      color: semantic-tokens.$element-text-disabled;
+    }
+  }
+}
+
+formly-field-radio {
+  input[type='radio'] {
+    @extend %form-check-base;
+    @extend %form-check-radio;
+
+    ~ label {
+      @extend %form-check-label;
+    }
+
+    &[disabled] ~ label {
+      color: semantic-tokens.$element-text-disabled;
+    }
+  }
+}

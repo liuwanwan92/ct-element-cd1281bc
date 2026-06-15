@@ -1,0 +1,22 @@
+{
+  "name": "@siemens/dashboards-demo",
+  "version": "49.10.0",
+  "description": "Siemens Dashboards demo",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/siemens/element.git"
+  },
+  "author": {
+    "name": "Siemens AG",
+    "email": "info@siemens.com"
+  },
+  "homepage": "https://github.com/siemens/element",
+  "bugs": "https://github.com/siemens/element/issues/new",
+  "dependencies": {
+    "ngx-translate-multi-http-loader": "20.0.0"
+  },
+  "devDependencies": {
+    "ngx-build-plus": "20.0.0"
+  }
+}

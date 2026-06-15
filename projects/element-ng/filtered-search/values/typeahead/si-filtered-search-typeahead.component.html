@@ -1,0 +1,40 @@
+@let value = criterionValue().value;
+@if (!active()) {
+  <div
+    class="criterion-value-text focus-inside px-4"
+    [tabindex]="disabled() ? -1 : 0"
+    (keydown.enter)="editValue.emit()"
+    (click)="editValue.emit()"
+  >
+    @let optionValue = this.optionValue();
+    @if (optionValue) {
+      {{ optionValue.label ?? optionValue.value | translate }}
+    } @else {
+      {{ value }}
+    }
+  </div>
+} @else {
+  <input
+    #valueInput
+    typeaheadOptionField="translatedLabel"
+    class="px-4 py-0 border-0 focus-inside"
+    typeaheadScrollable
+    [type]="inputType()"
+    [step]="step()"
+    [value]="valueLabel()"
+    [siTypeahead]="options() ?? []"
+    [typeaheadProcess]="!onlySelectValue()"
+    [typeaheadMinLength]="0"
+    [typeaheadOptionsLimit]="maxCriteriaOptions()"
+    [typeaheadAutoSelectIndex]="value?.length ? 0 : -1"
+    [readOnly]="onlySelectValue() || definition().onlySelectValue"
+    [typeaheadOptionsInScrollableView]="optionsInScrollableView()"
+    [attr.aria-label]="searchLabel() | translate"
+    (keydown)="valueFilterKeys($event)"
+    (keydown.backspace)="valueBackspace()"
+    (keydown.enter)="valueEnter()"
+    (typeaheadOnInput)="valueChange($event)"
+    (typeaheadOnFullMatch)="valueTypeaheadFullMatch($event)"
+    (typeaheadOnSelect)="valueTypeaheadSelect($event)"
+  />
+}

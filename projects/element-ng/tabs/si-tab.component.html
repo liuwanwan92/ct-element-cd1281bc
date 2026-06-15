@@ -1,0 +1,18 @@
+@let icon = this.icon();
+@if (icon) {
+  <si-icon class="tab-icon" [icon]="icon" [attr.title]="heading() | translate" />
+} @else {
+  <span class="text-truncate">{{ heading() | translate }}</span>
+}
+<si-tab-badge [badgeColor]="badgeColor()" [badgeContent]="badgeContent()" />
+@if (closable() && !disabledTab()) {
+  <si-icon
+    class="ms-2 btn btn-circle btn-sm btn-tertiary-ghost close"
+    [icon]="icons.elementCancel"
+    (click)="closeTab($event)"
+  />
+}
+
+<ng-template #tabContent>
+  <ng-content />
+</ng-template>

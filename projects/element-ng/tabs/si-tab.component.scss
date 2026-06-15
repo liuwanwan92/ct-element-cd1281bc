@@ -1,0 +1,14 @@
+@use '@siemens/element-theme/src/styles/variables';
+
+:host.nav-link {
+  flex-shrink: 0;
+  transform: translateX(0);
+
+  &.icon-only {
+    min-inline-size: auto;
+  }
+}
+
+.tab-icon {
+  font-size: 1.5rem;
+}

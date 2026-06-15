@@ -1,0 +1,80 @@
+{
+  "name": "@siemens/element-ng",
+  "description": "Element Angular component library, implementing the Siemens Design Language",
+  "version": "49.10.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git@github.com:siemens/element.git"
+  },
+  "author": {
+    "name": "Siemens AG",
+    "email": "info@siemens.com"
+  },
+  "homepage": "https://github.com/siemens/element",
+  "bugs": "https://github.com/siemens/element/issues/new",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "postversion": "node ../../postversion.js"
+  },
+  "type": "module",
+  "schematics": "./schematics/collection.json",
+  "ng-add": {
+    "save": "dependencies"
+  },
+  "ng-update": {
+    "packageGroup": [
+      "@siemens/charts-ng",
+      "@siemens/dashboards-ng",
+      "@siemens/element-ng",
+      "@siemens/element-theme",
+      "@siemens/element-translate-ng",
+      "@siemens/live-preview",
+      "@siemens/maps-ng",
+      "@siemens/native-charts-ng"
+    ],
+    "migrations": "./schematics/migration.json"
+  },
+  "peerDependencies": {
+    "@angular/cdk": "21",
+    "@angular/common": "21",
+    "@angular/core": "21",
+    "@angular/forms": "21",
+    "@angular/router": "21",
+    "@ngx-formly/bootstrap": "^6.2.2",
+    "@ngx-formly/core": "^6.2.2",
+    "@siemens/element-icons": "1",
+    "@siemens/element-translate-ng": "49.10.0",
+    "@siemens/element-theme": "49.10.0",
+    "@siemens/ngx-datatable": "22 - 26",
+    "ag-grid-community": "^34.3.1 || ^35.0.0",
+    "flag-icons": "^7.3.2",
+    "google-libphonenumber": "^3.2.40",
+    "ngx-image-cropper": "^9.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@ngx-formly/bootstrap": {
+      "optional": true
+    },
+    "@ngx-formly/core": {
+      "optional": true
+    },
+    "@siemens/ngx-datatable": {
+      "optional": true
+    },
+    "ngx-image-cropper": {
+      "optional": true
+    },
+    "flag-icons": {
+      "optional": true
+    },
+    "google-libphonenumber": {
+      "optional": true
+    },
+    "ag-grid-community": {
+      "optional": true
+    }
+  }
+}

@@ -1,0 +1,269 @@
+@use '../variables/typography';
+@use './mixins/lists';
+@use './variables';
+
+// used for @extend to work
+@use './reboot';
+
+//
+// Headings
+//
+.h1 {
+  @extend h1;
+}
+
+.h2 {
+  @extend h2;
+}
+
+.h3 {
+  @extend h3;
+}
+
+.h4 {
+  @extend h4;
+}
+
+.h5 {
+  @extend h5;
+}
+
+.h6 {
+  @extend h6;
+}
+
+.lead {
+  @include typography.si-font(
+    variables.$lead-font-size,
+    variables.$lead-line-height,
+    variables.$lead-font-weight
+  );
+}
+
+//
+// Emphasis
+//
+.small {
+  @extend small;
+}
+
+.mark {
+  @extend mark;
+}
+
+//
+// Lists
+//
+
+.list-unstyled {
+  @include lists.list-unstyled();
+}
+
+// Inline turns list items into inline-block
+.list-inline {
+  @include lists.list-unstyled();
+}
+
+.list-inline-item {
+  display: inline-block;
+
+  &:not(:last-child) {
+    margin-inline-end: variables.$list-inline-padding;
+  }
+}
+
+//
+// Misc
+//
+
+// Builds on `abbr`
+.initialism {
+  font-size: variables.$initialism-font-size;
+  text-transform: uppercase;
+}
+
+// Blockquotes
+.blockquote {
+  margin-block-end: variables.$blockquote-margin-y;
+  font-size: variables.$blockquote-font-size;
+
+  > :last-child {
+    margin-block-end: 0;
+  }
+}
+
+.blockquote-footer {
+  margin-block: -(variables.$blockquote-margin-y) variables.$blockquote-margin-y;
+  font-size: variables.$blockquote-footer-font-size;
+  color: variables.$blockquote-footer-color;
+
+  &::before {
+    content: '\2014\00A0'; // em dash, nbsp
+  }
+}
+
+h1,
+.h1,
+.si-h1 {
+  @include typography.si-font(
+    typography.$si-font-size-h1,
+    typography.$si-line-height-h1,
+    typography.$si-font-weight-h1
+  );
+}
+
+.si-h1-bold,
+// @deprecated Will be removed in a future major version, use `.si-h1-bold` instead.
+.si-h1-black {
+  @include typography.si-font(
+    typography.$si-font-size-h1-bold,
+    typography.$si-line-height-h1-bold,
+    typography.$si-font-weight-h1-bold
+  );
+}
+
+h2,
+.h2,
+.si-h2 {
+  @include typography.si-font(
+    typography.$si-font-size-h2,
+    typography.$si-line-height-h2,
+    typography.$si-font-weight-h2
+  );
+}
+
+h3,
+.h3,
+.si-h3 {
+  @include typography.si-font(
+    typography.$si-font-size-h3,
+    typography.$si-line-height-h3,
+    typography.$si-font-weight-h3
+  );
+}
+
+.si-h4-bold,
+// @deprecated Will be removed in a future major version, use `.si-h4-bold` instead.
+.si-title-1-bold {
+  @include typography.si-font(
+    typography.$si-font-size-h4-bold,
+    typography.$si-line-height-h4-bold,
+    typography.$si-font-weight-h4-bold
+  );
+}
+
+h4,
+.h4,
+.si-h4,
+// @deprecated Will be removed in a future major version, use `.si-h4` instead.
+.si-title-1 {
+  @include typography.si-font(
+    typography.$si-font-size-h4,
+    typography.$si-line-height-h4,
+    typography.$si-font-weight-h4
+  );
+}
+
+.si-h5-bold,
+// @deprecated Will be removed in a future major version, use `.si-h5-bold` instead.
+.si-title-2-bold {
+  @include typography.si-font(
+    typography.$si-font-size-h5-bold,
+    typography.$si-line-height-h5-bold,
+    typography.$si-font-weight-h5-bold
+  );
+}
+
+h5,
+h6,
+.h5,
+.h6,
+.si-h5,
+// @deprecated Will be removed in a future major version, use `.si-h5` instead.
+.si-title-2 {
+  @include typography.si-font(
+    typography.$si-font-size-h5,
+    typography.$si-line-height-h5,
+    typography.$si-font-weight-h5
+  );
+}
+
+.si-body-lg,
+// @deprecated Will be removed in a future major version, use `.si-body-lg` instead.
+.si-body-1 {
+  @include typography.si-font(
+    typography.$si-font-size-body-lg,
+    typography.$si-line-height-body-lg,
+    typography.$si-font-weight-body-lg
+  );
+}
+
+.si-body,
+// @deprecated Will be removed in a future major version, use `.si-body` instead.
+.si-body-2 {
+  @include typography.si-font(
+    typography.$si-font-size-body,
+    typography.$si-line-height-body,
+    typography.$si-font-weight-body
+  );
+}
+
+.si-caption {
+  @include typography.si-font(
+    typography.$si-font-size-caption,
+    typography.$si-line-height-caption,
+    typography.$si-font-weight-caption
+  );
+}
+
+.si-display-xl,
+.display-1,
+// @deprecated Will be removed in a future major version, use `.si-display-xl` instead.
+.si-display-1 {
+  @include typography.si-font(
+    typography.$si-font-size-display-xl,
+    typography.$si-line-height-display-xl,
+    typography.$si-font-weight-display-xl
+  );
+}
+
+.si-display-lg,
+.display-2,
+// @deprecated Will be removed in a future major version, use `.si-display-lg` instead.
+.si-display-2 {
+  @include typography.si-font(
+    typography.$si-font-size-display-lg,
+    typography.$si-line-height-display-lg,
+    typography.$si-font-weight-display-lg
+  );
+}
+
+.si-display-bold,
+.display-3,
+// @deprecated Will be removed in a future major version, use `.si-display-bold` instead.
+.si-display-3 {
+  @include typography.si-font(
+    typography.$si-font-size-display-bold,
+    typography.$si-line-height-display-bold,
+    typography.$si-font-weight-display-bold
+  );
+}
+
+.si-display,
+.display-4,
+// @deprecated Will be removed in a future major version, use `.si-display` instead.
+.si-display-4 {
+  @include typography.si-font(
+    typography.$si-font-size-display,
+    typography.$si-line-height-display,
+    typography.$si-font-weight-display
+  );
+}
+
+.text-pre {
+  white-space: pre;
+}
+
+.text-pre-wrap {
+  white-space: pre-wrap;
+}

@@ -1,0 +1,20 @@
+@if (imageUrl()) {
+  <img [src]="imageUrl()" [alt]="altText()" />
+} @else if (icon()) {
+  <si-icon class="icon" [title]="altText()" [icon]="icon()!" />
+} @else {
+  <div
+    class="initials"
+    [class.text-body]="color() === 0"
+    [title]="altText()"
+    [attr.aria-label]="altText()"
+    >{{ displayInitials() }}</div
+  >
+}
+@let iconConfig = statusIcon();
+@if (iconConfig) {
+  <span class="indicator-size indicator icon-stack">
+    <si-icon [class]="`drop-shadow ${iconConfig.color}`" [icon]="iconConfig.icon" />
+    <si-icon [class]="iconConfig.stackedColor" [icon]="iconConfig.stacked" />
+  </span>
+}

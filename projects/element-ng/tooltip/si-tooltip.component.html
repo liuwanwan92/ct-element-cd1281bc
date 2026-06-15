@@ -1,0 +1,24 @@
+<div
+  class="tooltip show position-relative"
+  role="tooltip"
+  [id]="config.id"
+  [class]="tooltipPositionClass()"
+>
+  <div
+    class="tooltip-arrow"
+    [style.left.px]="arrowPos()?.left"
+    [style.right.px]="arrowPos()?.right"
+  ></div>
+  <div class="tooltip-inner">
+    @if (tooltipText()) {
+      <div class="si-body">{{ tooltipText() | translate }}</div>
+    } @else if (tooltipTemplate()) {
+      <ng-template
+        [ngTemplateOutlet]="tooltipTemplate()"
+        [ngTemplateOutletContext]="config.tooltipContext()"
+      />
+    } @else if (tooltipComponent()) {
+      <ng-container [ngComponentOutlet]="tooltipComponent()!" />
+    }
+  </div>
+</div>

@@ -1,0 +1,89 @@
+/**
+ * Copyright (c) Siemens 2016 - 2026
+ * SPDX-License-Identifier: MIT
+ */
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import {
+  SiTreeViewComponent,
+  SiTreeViewItemComponent,
+  SiTreeViewItemDirective,
+  TreeItem
+} from '@siemens/element-ng/tree-view';
+
+@Component({
+  selector: 'app-sample',
+  imports: [SiTreeViewComponent, SiTreeViewItemComponent, SiTreeViewItemDirective],
+  templateUrl: './si-tree-view-template.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'p-5' }
+})
+export class SampleComponent {
+  treeItems: TreeItem[] = [
+    {
+      label: 'Company1',
+      dataField1: 'SI',
+      stateIndicatorColor: 'red',
+      icon: 'element-project',
+      children: [
+        {
+          label: 'Milano',
+          dataField1: 'MIL',
+
+          state: 'leaf'
+        },
+        {
+          label: 'Chicago',
+          dataField1: 'CHI',
+          stateIndicatorColor: 'red',
+
+          state: 'leaf'
+        },
+        {
+          label: 'Pune',
+          dataField1: 'PUN',
+
+          state: 'leaf'
+        },
+        {
+          label: 'Zug',
+          dataField1: 'ZUG',
+
+          state: 'leaf'
+        }
+      ]
+    },
+    {
+      label: 'Company2',
+      dataField1: 'GG',
+      icon: 'element-project',
+
+      children: [
+        {
+          label: 'Mountain View',
+          dataField1: 'SFR',
+
+          state: 'leaf'
+        },
+        {
+          label: 'Zurich',
+          dataField1: 'ZRH',
+          stateIndicatorColor: 'red',
+
+          state: 'leaf'
+        },
+        {
+          label: 'New York',
+          dataField1: 'NYC',
+
+          state: 'leaf'
+        },
+        {
+          label: 'Tokyo',
+          dataField1: 'TYO',
+
+          state: 'leaf'
+        }
+      ]
+    }
+  ];
+}

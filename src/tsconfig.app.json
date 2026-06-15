@@ -1,0 +1,11 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./out-tsc/app",
+    "noUnusedLocals": false,
+    "useDefineForClassFields": true,
+    "types": ["@siemens/element-translate-ng/localize-types"]
+  },
+  "include": ["**/*.ts"],
+  "exclude": ["**/*.spec.ts"]
+}

@@ -1,0 +1,46 @@
+@use 'sass:map';
+@use '@siemens/element-theme/src/styles/all-variables';
+@use '@siemens/element-theme/src/styles/variables/si-vars';
+
+:host {
+  display: block;
+  min-inline-size: 237px;
+}
+
+:host(:focus-within:has(input:focus)) {
+  @include all-variables.make-outline-focus();
+}
+
+input {
+  flex-grow: 1;
+  background-color: transparent;
+  min-inline-size: 80px;
+
+  &::placeholder {
+    opacity: 1;
+    color: all-variables.$element-text-secondary;
+  }
+
+  &:disabled,
+  &[readonly] {
+    background-color: all-variables.$element-base-1;
+    // iOS fix for unreadable disabled content; see https://github.com/twbs/bootstrap/issues/11655.
+    opacity: 1;
+  }
+
+  &,
+  &:focus {
+    &:not([readonly]):focus::placeholder {
+      color: transparent;
+    }
+  }
+}
+
+.disabled {
+  &,
+  &:hover,
+  &:focus {
+    --border-color: #{all-variables.$element-ui-3};
+    color: all-variables.$element-text-disabled;
+  }
+}

@@ -1,0 +1,10 @@
+- tablist:
+  - tab "Conference room" [selected]
+  - tab "Lobby Hall":
+    - text: ""
+    - img "Hall"
+  - tab "Pantry 1"
+  - tab "Washroom 2"
+  - tab "Deselectable"
+- tabpanel "Conference room":
+  - paragraph: Content for Conference room

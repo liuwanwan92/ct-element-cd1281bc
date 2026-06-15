@@ -1,0 +1,26 @@
+{
+  "name": "@siemens/element-translate-cli",
+  "description": "Element translation abstraction layer CLI.",
+  "version": "49.10.0",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/siemens/element.git"
+  },
+  "author": {
+    "name": "Siemens AG",
+    "email": "info@siemens.com"
+  },
+  "homepage": "https://github.com/siemens/element",
+  "bugs": "https://github.com/siemens/element/issues/new",
+  "publishConfig": {
+    "access": "public"
+  },
+  "bin": {
+    "update-translatable-keys": "bin/update-translatable-keys.js"
+  },
+  "dependencies": {
+    "fast-xml-parser": "5.8.0"
+  }
+}

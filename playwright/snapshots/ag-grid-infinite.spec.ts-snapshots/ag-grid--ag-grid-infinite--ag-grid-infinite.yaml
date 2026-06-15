@@ -1,0 +1,93 @@
+- grid:
+  - rowgroup:
+    - row "ID Name Role Age Company":
+      - columnheader
+      - columnheader "ID"
+      - columnheader "Name"
+      - columnheader "Role"
+      - columnheader "Age"
+      - columnheader "Company"
+  - rowgroup:
+    - row "Press Space to toggle row selection (unchecked)":
+      - gridcell "Press Space to toggle row selection (unchecked)":
+        - checkbox "Press Space to toggle row selection (unchecked)"
+      - gridcell
+      - gridcell
+      - gridcell
+      - gridcell
+      - gridcell
+    - row "Press Space to toggle row selection (unchecked)":
+      - gridcell "Press Space to toggle row selection (unchecked)":
+        - checkbox "Press Space to toggle row selection (unchecked)"
+      - gridcell
+      - gridcell
+      - gridcell
+      - gridcell
+      - gridcell
+    - row "Press Space to toggle row selection (unchecked)":
+      - gridcell "Press Space to toggle row selection (unchecked)":
+        - checkbox "Press Space to toggle row selection (unchecked)"
+      - gridcell
+      - gridcell
+      - gridcell
+      - gridcell
+      - gridcell
+    - row "Press Space to toggle row selection (unchecked)":
+      - gridcell "Press Space to toggle row selection (unchecked)":
+        - checkbox "Press Space to toggle row selection (unchecked)"
+      - gridcell
+      - gridcell
+      - gridcell
+      - gridcell
+      - gridcell
+    - row "Press Space to toggle row selection (unchecked)":
+      - gridcell "Press Space to toggle row selection (unchecked)":
+        - checkbox "Press Space to toggle row selection (unchecked)"
+      - gridcell
+      - gridcell
+      - gridcell
+      - gridcell
+      - gridcell
+    - row "Press Space to toggle row selection (unchecked)":
+      - gridcell "Press Space to toggle row selection (unchecked)":
+        - checkbox "Press Space to toggle row selection (unchecked)"
+      - gridcell
+      - gridcell
+      - gridcell
+      - gridcell
+      - gridcell
+    - row "Press Space to toggle row selection (unchecked)":
+      - gridcell "Press Space to toggle row selection (unchecked)":
+        - checkbox "Press Space to toggle row selection (unchecked)"
+      - gridcell
+      - gridcell
+      - gridcell
+      - gridcell
+      - gridcell
+    - row "Press Space to toggle row selection (unchecked)":
+      - gridcell "Press Space to toggle row selection (unchecked)":
+        - checkbox "Press Space to toggle row selection (unchecked)"
+      - gridcell
+      - gridcell
+      - gridcell
+      - gridcell
+      - gridcell
+    - row "Press Space to toggle row selection (unchecked)":
+      - gridcell "Press Space to toggle row selection (unchecked)":
+        - checkbox "Press Space to toggle row selection (unchecked)"
+      - gridcell
+      - gridcell
+      - gridcell
+      - gridcell
+      - gridcell
+    - row "Press Space to toggle row selection (unchecked)":
+      - gridcell "Press Space to toggle row selection (unchecked)":
+        - checkbox "Press Space to toggle row selection (unchecked)"
+      - gridcell
+      - gridcell
+      - gridcell
+      - gridcell
+      - gridcell
+  - rowgroup
+  - rowgroup
+  - rowgroup

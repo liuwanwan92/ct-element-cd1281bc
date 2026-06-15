@@ -1,0 +1,84 @@
+<div class="tabs-container">
+  <div class="tab-container-buttonbar-list nav nav-tabs">
+    <div
+      #tabScrollContainer
+      role="tablist"
+      tabindex="-1"
+      class="d-flex tabs-wrapper"
+      (siResizeObserver)="
+        resizeContainer(tabScrollContainer.clientWidth, tabScrollContainer.scrollWidth)
+      "
+      (keydown)="keydown($event)"
+    >
+      <ng-content />
+    </div>
+
+    @if (showMenuButton()) {
+      <button
+        type="button"
+        class="dropdown btn btn-tertiary focus-inside"
+        tabindex="-1"
+        aria-hidden="true"
+        [cdkMenuTriggerFor]="tabsMenu"
+      >
+        <si-icon class="icon m-0" [icon]="icons.elementOptions" />
+      </button>
+    }
+  </div>
+  @let tabContent = this.activeTab()?.tabContent();
+  @let activeTab = this.activeTab();
+
+  <div #contentNode class="d-contents">
+    @if (activeTab) {
+      <div
+        class="tab-content focus-inside"
+        role="tabpanel"
+        [id]="`content-${activeTab.tabId}`"
+        [class.tab-scroll]="contentOverflowAuto()"
+        [tabIndex]="contentOverflowAuto() ? '0' : null"
+        [attr.aria-labelledby]="`tab-${activeTab.tabId}`"
+      >
+        @if (tabContent) {
+          <ng-container [ngTemplateOutlet]="tabContent" />
+        }
+
+        <ng-content select="router-outlet" />
+      </div>
+    }
+  </div>
+</div>
+
+<ng-template #tabsMenu>
+  <si-menu>
+    @for (tab of tabPanels(); track tab) {
+      @if (tabIsLink(tab)) {
+        <a
+          si-menu-item
+          [disabled]="tab.disabledTab()"
+          [icon]="tab.icon()"
+          [routerLink]="tab.routerLink.urlTree"
+          (triggered)="tab.selectTab(true)"
+        >
+          <ng-container [ngTemplateOutlet]="badgeTemplate" [ngTemplateOutletContext]="{ tab }" />
+        </a>
+      } @else {
+        <button
+          type="button"
+          si-menu-item
+          [disabled]="tab.disabledTab()"
+          [icon]="tab.icon()"
+          (triggered)="tab.selectTab(true)"
+        >
+          <ng-container [ngTemplateOutlet]="badgeTemplate" [ngTemplateOutletContext]="{ tab }" />
+        </button>
+      }
+    }
+  </si-menu>
+</ng-template>
+
+<ng-template #badgeTemplate let-tab="tab">
+  <div class="d-flex align-items-center space-between flex-no-wrap justify-content-between">
+    {{ tab.heading() }}
+    <si-tab-badge [badgeContent]="tab.badgeContent()" [badgeColor]="tab.badgeColor()" />
+  </div>
+</ng-template>

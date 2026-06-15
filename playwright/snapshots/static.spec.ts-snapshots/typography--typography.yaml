@@ -1,0 +1,18 @@
+- heading "H1 Heading" [level=1]
+- heading "H2 Heading" [level=2]
+- heading "H3 Heading" [level=3]
+- heading "H4 Heading" [level=4]
+- heading "H5 Heading" [level=5]
+- separator
+- paragraph: H1 Heading Bold
+- paragraph: H1 Heading
+- paragraph: H2 Heading
+- paragraph: H3 Heading
+- paragraph: H4 Heading Bold
+- paragraph: H4 Heading
+- paragraph: H5 Heading Bold
+- paragraph: H5 Heading
+- separator
+- paragraph: Body Large
+- paragraph: Body
+- paragraph: Caption

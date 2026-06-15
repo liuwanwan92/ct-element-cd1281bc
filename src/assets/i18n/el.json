@@ -1,0 +1,43 @@
+{
+  "APP": {
+    "CLAIM": "Dive in into the wonderful world of Element",
+    "PRODUCTIVE_DATA": {
+      "TITLE": "Productive data",
+      "CONTENT": "You are about to connect to productive data. Please note that changes will take effect immediately."
+    }
+  },
+  "FORM": {
+    "ACCEPT_TERMS_DESCRIPTION": "I confirm that I accept all and everything.",
+    "ACCEPT_TERMS_REQUIRED": "You need to accept all terms before joining.",
+    "ACCEPT_TERMS": "Accept terms",
+    "ADD_ENTITY_TEXT": "Add a new entity with the button below.",
+    "BIRTHDAY": "Day of birth",
+    "DESCRIPTION": "Description",
+    "ENGINEER": "Engineer",
+    "INPUT_HELP_TITLE": "Help for input",
+    "INPUT_HELP_DESCRIPTION": "The content should be short and concise, optionally with links to more detailed information available elsewhere, or any other interactive element needed to complete the task.",
+    "INSTALLER": "Installer",
+    "INVALID_PHONE": "Invalid phone number",
+    "NAME_REQUIRED": "Every good form needs a name!",
+    "NAME": "Name",
+    "ROLE": "Role",
+    "SEARCH": "Search",
+    "SELECT_COUNTRY": "Select Country"
+  },
+  "DATATABLE": {
+    "HEADER": {
+      "TASK": "Task",
+      "ASSIGNEE": "Assignee",
+      "STATUS": "Status",
+      "DUE-DATE": "Due Date",
+      "DEPARTMENT": "Department",
+      "PRIORITY": "Priority"
+    }
+  },
+  "LANGUAGE": {
+    "EN": "English",
+    "EL": "Greek",
+    "DE": "Deutsch",
+    "FR": "Français"
+  }
+}

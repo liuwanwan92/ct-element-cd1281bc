@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "moduleResolution": "node",
+    "noEmitOnError": true,
+    "rootDir": "schematics",
+    "outDir": "../../dist/@siemens/element-ng/schematics",
+    "sourceMap": false,
+    "types": ["node"]
+  },
+  "include": ["schematics/**/*.ts"],
+  "exclude": ["schematics/**/files/", "**/*.spec.ts"]
+}

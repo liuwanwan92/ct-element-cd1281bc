@@ -1,0 +1,29 @@
+@let loading = loading$ | async;
+<div class="modal-header">
+  @if (icon()) {
+    <si-icon class="icon" [icon]="icon()" />
+  }
+  <span class="modal-title" [id]="titleId()">{{ heading() | translate: translationParams() }}</span>
+  <button
+    type="button"
+    class="btn btn-circle btn-tertiary-ghost"
+    [attr.aria-label]="confirmBtnName() | translate"
+    [disabled]="!!loading"
+    (click)="modalRef.messageOrHide('confirm')"
+  >
+    <si-icon [icon]="icons.elementCancel" />
+  </button>
+</div>
+<div class="modal-body text-pre-wrap text-break">{{
+  message() | translate: translationParams()
+}}</div>
+<div class="modal-footer">
+  <si-loading-button
+    buttonClass="btn btn-primary"
+    [disabled]="!!loading && loading !== 'confirm'"
+    [loading]="loading === 'confirm'"
+    (click)="modalRef.messageOrHide('confirm')"
+  >
+    {{ confirmBtnName() | translate }}
+  </si-loading-button>
+</div>

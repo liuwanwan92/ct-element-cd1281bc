@@ -1,0 +1,41 @@
+- text: Timepicker on date object
+- group "Timepicker on date object":
+  - text: ""
+  - textbox "Hours":
+    - /placeholder: hh
+    - text: ""
+  - text: ""
+  - textbox "Minutes":
+    - /placeholder: mm
+    - text: ""
+  - text: ""
+  - textbox "Seconds":
+    - /placeholder: ss
+    - text: ""
+  - text: ""
+  - textbox "Milliseconds":
+    - /placeholder: ms
+    - text: ""
+  - text: ""
+  - combobox "Period":
+    - option "AM" [selected]
+    - option "PM"
+- text: Control panel
+- strong: "Validation:"
+- text: "/\\{\"minTime\":\\{\"actual\":\"\\d+-\\d+-12T05:\\d+:\\d+\\.000Z\",\"min\":\"\\d+-\\d+-12T06:\\d+:\\d+\\.000Z\",\"minString\":\"\\d+:\\d+:\\d+\\.\\d+ AM\"\\}\\}/"
+- checkbox "Show seconds" [checked]
+- text: Show seconds
+- checkbox "Show milliseconds" [checked]
+- text: Show milliseconds
+- checkbox "Show meridian" [checked]
+- text: Show meridian
+- checkbox "Hide labels"
+- text: Hide labels
+- checkbox "Readonly"
+- text: Readonly
+- checkbox "Disabled"
+- text: Disabled Min time
+- textbox "Min time": /\d+:\d+:\d+/
+- text: Max time
+- textbox "Max time": /\d+:\d+:\d+/
+- text: /Date Wednesday, January \d+, \d+ Time 5:\d+:\d+ AM GMT\+\d+:\d+ Date & Time Wednesday, January \d+, \d+, 5:\d+:\d+:\d+ AM GMT\+\d+:\d+/

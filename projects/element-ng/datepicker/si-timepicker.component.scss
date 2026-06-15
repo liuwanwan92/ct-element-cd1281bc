@@ -1,0 +1,23 @@
+@use 'sass:map';
+@use '@siemens/element-theme/src/styles/bootstrap/variables';
+
+$padding: 2 * (variables.$input-padding-x + variables.$input-border-width);
+
+:host {
+  display: block;
+
+  // Apply invalid styling to all form controls when the timepicker component itself is invalid
+  // but none of its individual input fields are marked as invalid. This handles cases where
+  // the overall time range validation fails (e.g., time outside min/max bounds) while
+  // individual field values are technically valid (e.g., valid hour/minute numbers).
+  // When individual fields are invalid, they will show their own validation styling instead.
+  &.ng-touched.ng-invalid:not(:has(.ng-touched.ng-invalid)) {
+    .form-control {
+      --border-color: var(--element-status-danger);
+    }
+  }
+
+  input {
+    inline-size: calc(3ch + $padding);
+  }
+}

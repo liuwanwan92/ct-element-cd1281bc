@@ -1,0 +1,107 @@
+@use '../../variables/spacers';
+@use '../../variables/typography';
+@use '../../variables/si-vars';
+@use '../variables';
+@use 'sass:map';
+
+// Override/enhance the form validation state mixin to also account for class
+// names provided by Angular´s validation.
+//
+// Note: the '.was-validated' selector used by Bootstrap is supposed to live
+// on the wrapping '<form>' element, so decide if this should be changed to
+// an appropriate Angular class that may get applied to a form after save.
+@mixin form-validation-state-selector($state) {
+  @if ($state == 'invalid') {
+    .was-validated &:#{$state},
+    &.ng-touched.ng-#{$state},
+    &.is-#{$state} {
+      @content;
+    }
+  } @else {
+    &.is-#{$state} {
+      @content;
+    }
+  }
+}
+
+@mixin form-validation-state-selector-wrapper($state) {
+  @if ($state == 'invalid') {
+    &:has(.was-validated &:#{$state}),
+    &:has(.ng-touched.ng-#{$state}),
+    &:has(.is-#{$state}) {
+      @content;
+    }
+  } @else {
+    &.is-#{$state},
+    &:has(.is-#{$state}) {
+      @content;
+    }
+  }
+}
+
+// Apply common styles for form validation states
+@mixin form-validation-styles($state, $color, $icon) {
+  @if ($state and $icon) {
+    --si-feedback-icon: #{$icon};
+    // TODO: remove with v50
+    // DEPRECATED: use --si-feedback-icon-size instead
+    --si-feedback-icon-offset: 1.5rem;
+    --si-feedback-icon-size: #{si-vars.$si-icon-font-size};
+  }
+
+  @if $color {
+    &:not(.no-validation) {
+      --border-color: #{$color};
+    }
+  }
+
+  ~ .#{$state}-feedback {
+    display: flex !important; // stylelint-disable-line declaration-no-important
+    flex-direction: column;
+  }
+}
+
+%state-feedback {
+  font-size: variables.$form-feedback-font-size;
+  display: none;
+  inline-size: 100%;
+  line-height: typography.$si-line-height-caption;
+  margin-block: map.get(spacers.$spacers, 1);
+  margin-inline: map.get(spacers.$spacers, 1);
+}
+
+@mixin form-validation-state-enh($state, $color, $icon, $text-color) {
+  .#{$state}-feedback {
+    @extend %state-feedback;
+    color: $text-color;
+  }
+
+  :is(.form-control, .form-select) {
+    @include form-validation-state-selector($state) {
+      @include form-validation-styles($state, $color, $icon);
+    }
+  }
+
+  .form-control-wrapper {
+    @include form-validation-state-selector-wrapper($state) {
+      @include form-validation-styles($state, $color, $icon);
+    }
+  }
+
+  :is(.form-control-file, .form-check-input, .form-custom-control) {
+    @include form-validation-state-selector($state) {
+      ~ .#{$state}-feedback {
+        display: block;
+      }
+    }
+  }
+}
+
+@each $state, $data in variables.$form-validation-states {
+  @include form-validation-state-enh(
+    $state,
+    map.get($data, color),
+    map.get($data, icon),
+    map.get($data, text-color)
+  );
+}

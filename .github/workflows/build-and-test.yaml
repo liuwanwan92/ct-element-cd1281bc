@@ -1,0 +1,239 @@
+name: Build and Test
+on:
+  workflow_call:
+    secrets:
+      SIEMENS_NPM_TOKEN:
+        required: true
+      SIEMENS_NPM_USER:
+        required: true
+      MAPTILER_KEY:
+        required: true
+
+permissions: read-all
+
+env:
+  MAPTILER_KEY: ${{ secrets.MAPTILER_KEY }}
+  MAPTILER_URL: https://api.maptiler.com/maps/voyager/style.json?key=${{ secrets.MAPTILER_KEY }}
+
+jobs:
+  check-commit-messages:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
+        with:
+          fetch-depth: 0
+      - name: Check for forbidden commit messages
+        run: |
+          FORBIDDEN_MSG="fix(filtered-search): omit daterange specific properties from datepickerConfig"
+          if git log --format='%s' origin/${{ github.base_ref }}..HEAD | grep -qF "$FORBIDDEN_MSG"; then
+            echo "::error::PR contains a commit with forbidden message: $FORBIDDEN_MSG"
+            exit 1
+          fi
+
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
+        with:
+          fetch-depth: 0 # We need this for commit-lint
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6
+        with:
+          node-version: lts/krypton
+          cache: 'npm'
+      - run: npm config set //code.siemens.com/api/v4/packages/npm/:_authToken $SIEMENS_NPM_TOKEN
+        env:
+          SIEMENS_NPM_TOKEN: ${{ secrets.SIEMENS_NPM_TOKEN }}
+      - run: npm ci --prefer-offline --no-audit --include=optional
+      - run: npm run lint:commit
+      - run: npm run build:all
+      - run: npm run prepare-brand
+      - run: npm run build:all:update-translatable-keys # Output is needed in dist for providing default translations
+      - run: git diff --exit-code "projects/**/*-translatable-keys.interface.ts"
+      - run: npm run build:examples -- --define="maptilerKey='$MAPTILER_KEY'" --define="maptilerUrl='$MAPTILER_URL'"
+      - run: npm run dashboards-demo:build-all -- --progress=false
+      - run: npm run dashboards-demo:build-all:esm
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: dist
+          path: dist
+
+  test:
+    runs-on: ubuntu-24.04
+    # We use playwright browser to run tests
+    container: mcr.microsoft.com/playwright:v1.60.0-noble
+    env:
+      # See: https://github.com/microsoft/playwright/issues/27620
+      HOME: /root
+    needs:
+      - build
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6
+        with:
+          node-version: lts/krypton
+          cache: 'npm'
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        with:
+          name: dist
+          path: dist
+      - run: npm ci --prefer-offline --no-audit
+      - run: npm run translate:test -- --watch=false --progress=false --coverage
+      - run: npm run lib:test -- --watch=false --progress=false --coverage
+      - run: npm run schematics:test
+      - run: npm run charts:test -- --watch=false --progress=false --coverage
+      - run: npm run dashboards:test -- --watch=false --progress=false --coverage
+      - run: npm run maps:test -- --watch=false --progress=false --coverage
+      - run: npm run native-charts:test -- --watch=false --progress=false --coverage
+      - name: Generate coverage summary
+        uses: irongut/CodeCoverageSummary@51cc3a756ddcd398d447c044c02cb6aa83fdae95 # v1.3.0
+        with:
+          filename: 'coverage/*/cobertura-coverage.xml'
+          badge: true
+          format: markdown
+          output: both
+          hide_branch_rate: true
+          hide_complexity: true
+          indicators: false
+          file_coverage_mode: changes
+      - name: Generate coverage summary JSON
+        run: |
+          # Extract coverage percentage from markdown and create JSON badge
+          TOTAL_COVERAGE=$(grep -E "(Summary|Total)" code-coverage-results.md | grep -oE '[0-9]+(\.[0-9]+)?%' | head -1 | sed 's/%//')
+          echo "Extracted coverage: $TOTAL_COVERAGE%"
+          echo "{\"schemaVersion\": 1, \"label\": \"coverage\", \"message\": \"$TOTAL_COVERAGE%\", \"color\": \"brightgreen\"}" > coverage/coverage-summary.json
+      - name: Extract coverage badge
+        run: |
+          # Extract only the badge line and total coverage line
+          head -n 2 code-coverage-results.md > coverage/coverage-badge.md
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: coverage-reports
+          path: coverage
+          retention-days: 30
+
+  verification:
+    runs-on: ubuntu-24.04
+    needs:
+      - build
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6
+        with:
+          node-version: lts/krypton
+          cache: 'npm'
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        with:
+          name: dist
+          path: dist
+      - run: npm config set //code.siemens.com/api/v4/packages/npm/:_authToken $SIEMENS_NPM_TOKEN
+        env:
+          SIEMENS_NPM_TOKEN: ${{ secrets.SIEMENS_NPM_TOKEN }}
+      - run: npm ci --prefer-offline --no-audit --include=optional
+      - run: npm run lint:format
+      - run: npm run lint:scss
+      - run: npm run lint:ng
+      - run: npm run lint:playwright:eslint
+      - run: npm run api-goldens:test
+
+  e2e:
+    runs-on: ubuntu-24.04
+    container: mcr.microsoft.com/playwright:v1.60.0-noble
+    needs:
+      - build
+    strategy:
+      fail-fast: false
+      matrix:
+        shardIndex: [1, 2, 3]
+        shardTotal: [3]
+    steps:
+      # As we are in another container, we need to install LFS manually.
+      # See: https://github.com/orgs/community/discussions/160433
+      - name: Install LFS
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          curl -s https://packagecloud.io/install/repositories/github/git-lfs/script.deb.sh | bash
+          apt install git-lfs
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
+        with:
+          lfs: true
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6
+        with:
+          node-version: lts/krypton
+          cache: 'npm'
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        with:
+          name: dist
+          path: dist
+      # Not injecting the token will exclude the brand packages, but this is fine for e2e tests.
+      - run: npm ci --prefer-offline --no-audit --include=optional
+      - run: npx playwright test --shard=${{ matrix.shardIndex }}/${{ matrix.shardTotal }}
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        if: ${{ !cancelled() }}
+        with:
+          name: blob-report-${{ matrix.shardIndex }}
+          path: blob-report
+          retention-days: 1
+
+  e2e-merge-reports:
+    if: ${{ !cancelled() }}
+    needs: [e2e]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6
+        with:
+          node-version: lts/krypton
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        with:
+          path: all-blob-reports
+          pattern: blob-report-*
+          merge-multiple: true
+      - run: npx playwright merge-reports --reporter html ./all-blob-reports
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: html-report--attempt-${{ github.run_attempt }}
+          path: playwright-report
+          retention-days: 2
+
+  documentation:
+    runs-on: ubuntu-24.04
+    needs:
+      - build
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
+      - uses: astral-sh/setup-uv@fac544c07dec837d0ccb6301d7b5580bf5edae39 # v8.2.0
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        with:
+          name: dist
+          path: dist
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6
+        with:
+          node-version: lts/krypton
+          cache: 'npm'
+      - run: npm config set //code.siemens.com/api/v4/packages/npm/:_authToken $SIEMENS_NPM_TOKEN
+      - run: npm config set //code.siemens.com/api/v4/projects/516167/packages/npm/:_authToken $SIEMENS_NPM_TOKEN
+        env:
+          SIEMENS_NPM_TOKEN: ${{ secrets.SIEMENS_NPM_TOKEN }}
+      - run: npm ci --prefer-offline --no-audit --include=optional
+      - run: cp dist/element-examples/favicon.png docs/_src/favicon.png
+      - run: uv sync
+        env:
+          UV_INDEX_CODE_DOCS_THEME_USERNAME: ${{ secrets.SIEMENS_NPM_USER }}
+          UV_INDEX_CODE_DOCS_THEME_PASSWORD: ${{ secrets.SIEMENS_NPM_TOKEN }}
+      - run: npm run icon-viewer:build-docs
+      - run: npm run docs:build:generate
+        env:
+          EXAMPLES_BASE: /element-examples/
+        if: ${{ github.ref == 'refs/heads/main' }}
+      - run: npm run docs:build:api
+        env:
+          EXAMPLES_BASE: /element-examples/
+        if: ${{ github.ref != 'refs/heads/main' }}
+      - run: mv dist/element-examples/ dist/design/
+      - run: mv dist/dashboards-demo/ dist/design/
+      - run: mv dist/dashboards-demo-esm/ dist/design/
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: pages
+          path: dist/design

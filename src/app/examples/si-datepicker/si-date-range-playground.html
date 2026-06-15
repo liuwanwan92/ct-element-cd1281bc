@@ -1,0 +1,164 @@
+<div class="p-5">
+  <div class="row justify-content-center">
+    <div class="col-12">
+      <si-form-item label="Date Range Input">
+        <si-date-range
+          [formControl]="dateRange"
+          [siDatepickerConfig]="config"
+          [startDatePlaceholder]="startPlaceholder"
+          [endDatePlaceholder]="endPlaceholder"
+          [required]="required && !readonly"
+          [readonly]="readonly"
+          [autoClose]="autoClose"
+          (siDatepickerRangeChange)="logEvent('siDatepickerRangeChange', $event)"
+          (disabledTimeChange)="disabledTime = $event"
+        />
+      </si-form-item>
+    </div>
+  </div>
+
+  <div class="card e2e-ignore">
+    <div class="card-header">Control panel</div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-sm-3">
+          <si-form-item label="Readonly">
+            <input type="checkbox" class="form-check-input" [(ngModel)]="readonly" />
+          </si-form-item>
+        </div>
+        <div class="col-sm-3">
+          <si-form-item label="Required">
+            <input type="checkbox" class="form-check-input" [(ngModel)]="required" />
+          </si-form-item>
+        </div>
+        <div class="col-sm-3">
+          <si-form-item label="Disabled">
+            <input
+              type="checkbox"
+              class="form-check-input"
+              [ngModel]="false"
+              (ngModelChange)="disableChange($event)"
+            />
+          </si-form-item>
+        </div>
+        <div class="col-sm-3">
+          <si-form-item label="Auto close on selection">
+            <input type="checkbox" class="form-check-input" [(ngModel)]="autoClose" />
+          </si-form-item>
+        </div>
+      </div>
+      <form [formGroup]="configForm">
+        <div class="row">
+          <div class="col-sm-3">
+            <si-form-item label="Hide week numbers">
+              <input type="checkbox" class="form-check-input" formControlName="hideWeekNumbers" />
+            </si-form-item>
+          </div>
+          <div class="col-sm-3">
+            <si-form-item label="Two months">
+              <input
+                type="checkbox"
+                class="form-check-input"
+                formControlName="enableTwoMonthDateRange"
+              />
+            </si-form-item>
+          </div>
+          <div class="col-sm-3">
+            <si-form-item label="Only month selection">
+              <input
+                type="checkbox"
+                class="form-check-input"
+                formControlName="onlyMonthSelection"
+              />
+            </si-form-item>
+          </div>
+          <div class="col-sm-3">
+            <si-form-item label="Show time">
+              <input type="checkbox" class="form-check-input" formControlName="showTime" />
+            </si-form-item>
+          </div>
+          <div class="col-sm-3">
+            <si-form-item label="Show seconds">
+              <input type="checkbox" class="form-check-input" formControlName="showSeconds" />
+            </si-form-item>
+          </div>
+          <div class="col-sm-3">
+            <si-form-item label="Show milliseconds">
+              <input type="checkbox" class="form-check-input" formControlName="showMilliseconds" />
+            </si-form-item>
+          </div>
+          <div class="col-sm-3">
+            <si-form-item label="Disable time">
+              <input type="checkbox" class="form-check-input" formControlName="disabledTime" />
+            </si-form-item>
+          </div>
+          <div class="col-sm-3">
+            <si-form-item label="Mandatory time">
+              <input type="checkbox" class="form-check-input" formControlName="mandatoryTime" />
+            </si-form-item>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-3">
+            <si-form-item label="Min date">
+              <input type="date" class="form-control" formControlName="minDateString" />
+            </si-form-item>
+          </div>
+          <div class="col-sm-3">
+            <si-form-item label="Max date">
+              <input type="date" class="form-control" formControlName="maxDateString" />
+            </si-form-item>
+          </div>
+          <div class="col-sm-3">
+            <si-form-item label="Date format">
+              <input type="text" class="form-control" formControlName="dateFormat" />
+            </si-form-item>
+          </div>
+          <div class="col-sm-3">
+            <si-form-item label="Week start day">
+              <select class="form-control" formControlName="weekStartDay">
+                <option value="monday">Monday</option>
+                <option value="sunday">Sunday</option>
+                <option value="saturday">Saturday</option>
+              </select>
+            </si-form-item>
+          </div>
+          <div class="col-sm-3">
+            <si-form-item label="Today text">
+              <input type="text" class="form-control" formControlName="todayText" />
+            </si-form-item>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="mt-6">
+    <h4>Date range value</h4>
+    <span class="d-inline">
+      From <b>{{ dateRange.value?.start?.toDateString() }}</b>
+      {{ !disabledTime ? dateRange.value?.start?.toTimeString() : '' }}
+    </span>
+    <span class="d-inline">
+      to <b>{{ dateRange.value?.end?.toDateString() }}</b>
+      {{ !disabledTime ? dateRange.value?.end?.toTimeString() : '' }}
+    </span>
+    @if (dateRange.value?.start || dateRange.value?.end) {
+      <pre class="mt-2">{{ stringify(dateRange.value) }}</pre>
+    }
+
+    <h4 class="mt-6">Validation:</h4>
+    @switch (dateRange.valid) {
+      @case (true) {
+        <div>Date range is VALID</div>
+      }
+      @default {
+        <div>
+          @for (error of dateRange.errors | keyvalue; track $index) {
+            <div> {{ error.key }}: {{ error.value | json }} </div>
+          }
+        </div>
+      }
+    }
+  </div>
+</div>

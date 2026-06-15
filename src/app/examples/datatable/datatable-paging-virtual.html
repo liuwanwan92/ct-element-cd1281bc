@@ -1,0 +1,28 @@
+<div class="p-5 h-100">
+  <ngx-datatable
+    #table
+    class="table-element h-100"
+    siDatatableInteraction
+    columnMode="force"
+    selectionType="multi"
+    [rows]="rows"
+    [columns]="[
+      { name: 'Name', sortable: false },
+      { name: 'Role', sortable: false },
+      { name: 'Company', sortable: false }
+    ]"
+    [reorderable]="true"
+    [rowHeight]="tableConfig.rowHeightSmall"
+    [footerHeight]="0"
+    [ghostLoadingIndicator]="true"
+    [scrollbarV]="true"
+    [externalPaging]="true"
+    [externalSorting]="true"
+    [count]="totalElements"
+    [offset]="pageNumber"
+    [datatableInteractionAutoSelect]="true"
+    (page)="setPage($event)"
+    (selectedChange)="onSelect($event)"
+    (siResizeObserver)="table.recalculate()"
+  />
+</div>

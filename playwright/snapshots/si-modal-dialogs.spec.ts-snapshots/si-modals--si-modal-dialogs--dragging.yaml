@@ -1,0 +1,44 @@
+- heading "Alert dialogs" [level=2]
+- button "Default alert"
+- button "Custom alert"
+- button "Alert with delay"
+- heading "Confirmation dialogs" [level=2]
+- button "Yes/No confirmation"
+- button "Custom confirmation (save)"
+- button "Custom confirmation with delay"
+- heading "Edit-Discard dialogs (unsaved data)" [level=2]
+- button "Edit-Discard with save"
+- button "Edit-Discard without save"
+- button "Edit-Discard with save and delay"
+- heading "Delete confirmation dialogs" [level=2]
+- button "Delete confirmation"
+- button "Delete confirmation with delay"
+- heading "Column selection dialog" [level=2]
+- button "Many columns"
+- heading "Column selection dialog without visibility toggle" [level=2]
+- button "Many columns"
+- dialog "Customize columns":
+  - text: ""
+  - button "Cancel"
+  - paragraph: Customize view by selecting or ordering
+  - listbox "List of possible columns. Items can be moved using Alt+ArrowUp or Alt+ArrowDown. Press Enter to rename supported items.":
+    - option "Row 1 - not draggable" [selected]
+    - option "Row 2 - not draggable"
+    - option "Row 3 - not draggable" [disabled] [selected]
+    - option "Row 4 - not draggable" [disabled]
+    - option [selected]
+    - option "Row 6" [disabled] [selected]
+    - option "Row 7" [selected]
+    - option "Row 8" [selected]
+    - option "Row 9" [selected]
+    - option /Row \d+/ [selected]
+    - option /Row \d+/ [selected]
+    - option /Row \d+/ [selected]
+    - option /Row \d+/
+    - option /Row \d+ - not draggable/
+    - option /Row \d+ - not draggable/
+  - button "Restore to default"
+  - button "Cancel"
+  - button "Apply"
+- option "Row 5" [selected]
+- option "Row 5" [selected]

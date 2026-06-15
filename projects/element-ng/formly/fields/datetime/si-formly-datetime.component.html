@@ -1,0 +1,14 @@
+<si-calendar-button class="w-100">
+  <input
+    type="text"
+    class="form-control"
+    siDatepicker
+    [id]="id"
+    [autoClose]="props.autoClose"
+    [placeholder]="props.placeholder"
+    [formControl]="formControl"
+    [siDatepickerConfig]="props.dateConfig"
+    [readonly]="props.readonly || false"
+    [errormessageId]="id | siValidationErrorId"
+  />
+</si-calendar-button>

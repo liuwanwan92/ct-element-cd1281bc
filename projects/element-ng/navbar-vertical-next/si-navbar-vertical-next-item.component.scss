@@ -1,0 +1,147 @@
+@use 'sass:map';
+@use '@siemens/element-theme/src/styles/variables';
+@use '@siemens/element-theme/src/styles/bootstrap/mixins/badge-text';
+@use '@siemens/element-theme/src/styles/bootstrap/mixins/visually-hidden';
+
+:host(.navbar-vertical-item) {
+  display: flex;
+  align-items: center;
+  position: relative;
+  color: variables.$element-text-primary;
+  background: none;
+  border: 0;
+  font-size: variables.$si-font-size-body;
+  padding-block: map.get(variables.$spacers, 4);
+  padding-inline: 0 map.get(variables.$spacers, 5);
+  min-inline-size: 0;
+  min-block-size: calc(1lh + (2 * map.get(variables.$spacers, 5)));
+  inline-size: 100%;
+  border-radius: 0;
+
+  .item-title {
+    margin-inline-start: map.get(variables.$spacers, 5);
+  }
+
+  .icon-lg {
+    margin-inline-start: map.get(variables.$spacers, 5);
+  }
+
+  .icon-lg + .item-title {
+    margin-inline-start: map.get(variables.$spacers, 4);
+  }
+
+  &.show .badge:not(.badge-collapsed) {
+    display: none;
+  }
+
+  &:not(.show) .badge + .dropdown-caret {
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  &.active {
+    color: variables.$element-action-primary-hover;
+    background: variables.$element-base-1-selected;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      inline-size: 4px;
+      background: variables.$element-action-primary-hover;
+    }
+  }
+
+  &:hover {
+    text-decoration: none;
+    background: variables.$element-base-1-hover;
+  }
+}
+
+// Don't merge with :is. Angular 19 fails to compile it in a correct way.
+:host-context(si-navbar-vertical-next-items > .navbar-vertical-item) + :host(.navbar-vertical-item),
+:host-context(si-navbar-vertical-next-items > si-navbar-vertical-next-group)
+  + :host(.navbar-vertical-item),
+:host-context(si-navbar-vertical-next-items > si-navbar-flyout-anchor)
+  + :host(.navbar-vertical-item),
+:host-context(si-navbar-vertical-next-footer-items > .navbar-vertical-item)
+  + :host(.navbar-vertical-item),
+:host-context(si-navbar-vertical-next-footer-items > si-navbar-vertical-next-group)
+  + :host(.navbar-vertical-item),
+:host-context(si-navbar-vertical-next-footer-items > si-navbar-flyout-anchor)
+  + :host(.navbar-vertical-item) {
+  margin-block-start: map.get(variables.$spacers, 4);
+}
+
+:host-context(.nav-text-only si-navbar-vertical-next-group) .item-title {
+  margin-inline-start: 0;
+}
+
+:host-context(si-navbar-vertical-next-group) :host(.navbar-vertical-item) {
+  padding-inline-start: map.get(variables.$spacers, 9);
+
+  .item-title {
+    font-weight: normal;
+  }
+}
+
+:host-context(.dropdown-menu) :host(.navbar-vertical-item) {
+  padding-inline-start: 0;
+
+  .item-title {
+    font-weight: normal;
+  }
+}
+
+:host-context(.nav-collapsed):not(.is-chip) {
+  .badge {
+    position: absolute;
+    inset-block-start: map.get(variables.$spacers, 2);
+    inset-inline-end: map.get(variables.$spacers, 3);
+    @include badge-text.badge-text();
+
+    &.badge-text-only {
+      color: transparent;
+      font-size: 0;
+    }
+  }
+
+  :is(.item-title, .dropdown-caret) {
+    @include visually-hidden.visually-hidden();
+  }
+
+  &.hide-badge-collapsed .badge {
+    display: none;
+  }
+}
+
+.badge {
+  margin-inline: auto 0;
+}
+
+:host(.is-chip) {
+  // Suppress the left-bar active indicator; `aria-current="page"` carries
+  // the active role in the chip.
+  &.active::after {
+    display: none;
+  }
+
+  // Dropdown caret not needed in the chip — the flyout opens on click.
+  .dropdown-caret {
+    display: none;
+  }
+
+  .item-title {
+    font-weight: normal;
+  }
+}
+
+// Within the chip slot: fuse the left edge with the toggle button
+// (segmented control) and fill the wrapper so the label can truncate.
+:host-context(.chip).is-chip {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+  inline-size: 100%;
+  min-inline-size: 0;
+}

@@ -1,0 +1,6 @@
+- banner:
+  - button "Toggle navigation"
+  - heading "My application" [level=1]
+  - button "Notifications"
+  - button "Toggle actions"
+  - button "Lars Vegas"

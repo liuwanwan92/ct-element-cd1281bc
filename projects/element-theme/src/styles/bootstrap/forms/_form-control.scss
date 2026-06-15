@@ -1,0 +1,222 @@
+@use '../../variables/focus';
+@use '../../variables/semantic-tokens';
+@use '../../variables/spacers';
+@use '../../variables/utilities';
+@use '../../variables/si-vars';
+@use '../variables';
+
+@use 'sass:map';
+
+:is(.form-control, .form-select) {
+  --border-color: #{semantic-tokens.$element-ui-2};
+  --si-textarea-mask: #{semantic-tokens.$element-base-1};
+  // Formula:
+  // (1.25rem / 0px) (feedback icon size)
+  // + (action-size / 0px) (action-offset includes a padding)
+  // + 3px (min padding between input and first action or validation icon)
+  --si-input-padding-inline-end: calc(
+    var(--si-feedback-icon-size, 0px) + var(--si-action-icon-offset, 0px) +
+      #{map.get(spacers.$spacers, 2) - variables.$input-border-width}
+  );
+  display: block;
+  inline-size: 100%;
+  padding-block: variables.$input-padding-y;
+  padding-inline-start: variables.$input-padding-x;
+  padding-inline-end: var(--si-input-padding-inline-end);
+  font-family: variables.$input-font-family;
+  font-size: variables.$input-font-size;
+  font-weight: variables.$input-font-weight;
+  line-height: variables.$input-line-height;
+  color: semantic-tokens.$element-text-primary;
+  background-color: semantic-tokens.$element-base-1;
+  background-clip: padding-box;
+  border: variables.$input-border-width solid var(--border-color);
+  border-radius: variables.$input-border-radius;
+  appearance: none; // Fix appearance for date inputs in Safari
+  background-image: var(--si-feedback-icon, none);
+  background-repeat: no-repeat;
+  background-size: variables.$form-feedback-icon-size;
+  background-position-y: top
+    calc((#{variables.$input-height-inner} - #{variables.$form-feedback-icon-size}) * 0.5);
+  background-position-x: right
+    calc(
+      #{map.get(spacers.$spacers, 2) - variables.$input-border-width} +
+        var(--si-action-icon-offset, 0px)
+    );
+
+  @include utilities.rtl {
+    background-position-x: left
+      calc(
+        map.get(spacers.$spacers, 1) + var(--si-action-icon-offset, variables.$input-border-width)
+      );
+  }
+
+  &.hide-feedback-icon {
+    background-image: none;
+    padding-inline-end: variables.$input-padding-x;
+  }
+
+  // When a `.form-control-actions` wrapper is inside the form-control, the
+  // wrapper itself reserves space for the validation icon, so the outer
+  // form-control must not add extra `padding-inline-end` for it.
+  &:has(.form-control-actions) {
+    background-image: none;
+    --si-input-padding-inline-end: #{map.get(spacers.$spacers, 2) - variables.$input-border-width};
+  }
+
+  &:autofill {
+    background: semantic-tokens.$element-base-information;
+  }
+
+  &:is(:focus, :hover) {
+    --border-color: #{semantic-tokens.$element-ui-1};
+    --si-textarea-mask: #{semantic-tokens.$element-base-input-experimental};
+    background-color: semantic-tokens.$element-base-input-experimental;
+  }
+
+  &:is(.readonly, [readonly]) {
+    &,
+    &:is(:hover, :focus) {
+      --border-color: #{semantic-tokens.$element-ui-4};
+      --si-textarea-mask: transparent;
+      background-color: transparent;
+      color: semantic-tokens.$element-text-primary;
+    }
+  }
+
+  &:is(.disabled, :disabled) {
+    &,
+    &:is(:hover, :focus) {
+      --border-color: #{semantic-tokens.$element-ui-4};
+      --si-textarea-mask: transparent;
+      background-color: transparent;
+      color: semantic-tokens.$element-text-disabled;
+    }
+
+    &::placeholder {
+      color: variables.$input-placeholder-disabled-color;
+    }
+  }
+
+  &:is(:disabled, [readonly]) {
+    // iOS fix for unreadable disabled content; see https://github.com/twbs/bootstrap/issues/11655.
+    opacity: 1;
+  }
+
+  &:focus {
+    @include focus.make-outline-focus();
+  }
+
+  &::placeholder {
+    color: variables.$input-placeholder-color;
+    // Override Firefox's unusual default opacity; see https://github.com/twbs/bootstrap/pull/11526.
+    opacity: 1;
+  }
+}
+
+.form-control:not(textarea):not(select[multiple]) {
+  // force height to fix line-height issue in firefox
+  block-size: variables.$input-height;
+}
+
+.addon-second-icon {
+  --input-addon-inset-end: #{map.get(spacers.$spacers, 9)};
+}
+
+// Wrapper for trailing actions (buttons, icons, unit labels) inside
+// or alongside a `.form-control`. Sizes itself to match the form-control
+// height, provides consistent inline spacing between the input content,
+// its children and the trailing edge, and reserves room for the validation
+// icon.
+// Paint the validation feedback icon on whichever element owns the trailing
+// space for it: the `.form-control` itself by default, or a
+// `.form-control-actions` wrapper when one is placed inside the form-control.
+.form-control-actions {
+  display: inline-flex;
+  align-items: center;
+  block-size: variables.$input-height-inner;
+  padding-inline-start: map.get(spacers.$spacers, 1);
+}
+
+.form-control .form-control-actions::before {
+  box-sizing: content-box;
+  margin-block: auto;
+  inline-size: variables.$form-feedback-icon-size;
+  block-size: variables.$form-feedback-icon-size;
+  padding-inline-end: map.get(spacers.$spacers, 1);
+  content: var(--si-feedback-icon, none);
+}
+
+.form-control + .form-control-actions {
+  position: absolute;
+  inset-inline-end: map.get(spacers.$spacers, 2);
+  inset-block-start: variables.$input-border-width;
+  z-index: 2;
+}
+
+textarea.form-control {
+  min-block-size: variables.$input-height;
+  padding-block: calc(variables.$input-padding-y - 3px);
+  padding-inline-start: calc(variables.$input-padding-x - 3px);
+  padding-inline-end: calc(var(--si-input-padding-inline-end) - 3px);
+  line-height: variables.$input-line-height;
+  box-shadow: 0 0 0 1px var(--border-color);
+  border: 3px solid var(--si-textarea-mask) !important; // stylelint-disable-line declaration-no-important
+  outline-offset: 2px !important; // stylelint-disable-line declaration-no-important
+}
+
+select.form-control {
+  &.readonly {
+    pointer-events: none;
+  }
+}
+
+select:is(.form-control, .form-select):not([multiple]) {
+  --si-action-icon-offset: 1.25rem;
+  padding-block: variables.$input-padding-y;
+  appearance: none;
+  background-image:
+    var(--si-feedback-icon, none),
+    url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20512%20512%27%3E%3Cpath%20d%3D%27M256%20329.17c-4.3%200-8.42-1.73-11.43-4.8l-112-114.33c-6.18-6.31-6.08-16.44.23-22.63%206.31-6.18%2016.44-6.08%2022.63.23L256%20290.31l100.57-102.67c6.18-6.31%2016.31-6.42%2022.63-.23%206.31%206.18%206.42%2016.31.23%2022.63l-112%20114.33c-3.01%203.07-7.13%204.8-11.43%204.8%27%2F%3E%3C%2Fsvg%3E');
+  background-repeat: no-repeat;
+  background-position:
+    // Formula:
+    // + spacer-2(between arrow and input)
+    // - border-width
+    // + size of dropdown arrow
+    // + spacer-1(between arrow and validation)
+    right
+      calc(
+        #{map.get(spacers.$spacers, 2) - variables.$input-border-width +
+          map.get(spacers.$spacers, 1)} + #{si-vars.$si-icon-font-size}
+      )
+      center,
+    right map.get(spacers.$spacers, 2) - variables.$input-border-width top 50%;
+  background-size: si-vars.$si-icon-font-size, variables.$form-feedback-icon-size;
+
+  @include utilities.rtl {
+    background-position: left map.get(spacers.$spacers, 2) - variables.$input-border-width top 50%;
+  }
+
+  .app--dark & {
+    background-image:
+      var(--si-feedback-icon, none),
+      url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20512%20512%27%3E%3Cpath%20fill%3D%27white%27%20d%3D%27M256%20329.17c-4.3%200-8.42-1.73-11.43-4.8l-112-114.33c-6.18-6.31-6.08-16.44.23-22.63%206.31-6.18%2016.44-6.08%2022.63.23L256%20290.31l100.57-102.67c6.18-6.31%2016.31-6.42%2022.63-.23%206.31%206.18%206.42%2016.31.23%2022.63l-112%20114.33c-3.01%203.07-7.13%204.8-11.43%204.8%27%2F%3E%3C%2Fsvg%3E');
+  }
+}
+
+select:is(.form-control, .form-select)[multiple] {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+  padding: 0;
+
+  option {
+    padding: map.get(spacers.$spacers, 4);
+  }
+
+  option:checked,
+  &:not(:disabled) option:not(:disabled):hover {
+    background: semantic-tokens.$element-base-0;
+    color: semantic-tokens.$element-text-active;
+  }
+}

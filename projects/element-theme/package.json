@@ -1,0 +1,31 @@
+{
+  "name": "@siemens/element-theme",
+  "version": "49.10.0",
+  "description": "Element CSS theme.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/siemens/element.git"
+  },
+  "author": {
+    "name": "Siemens AG",
+    "email": "info@siemens.com"
+  },
+  "homepage": "https://github.com/siemens/element",
+  "bugs": "https://github.com/siemens/element/issues/new",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "postversion": "node ../../postversion.js"
+  },
+  "keywords": [
+    "siemens",
+    "theme",
+    "css",
+    "less",
+    "responsive",
+    "front-end",
+    "framework"
+  ]
+}

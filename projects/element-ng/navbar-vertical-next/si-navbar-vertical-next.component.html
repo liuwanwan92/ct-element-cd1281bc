@@ -1,0 +1,60 @@
+@if (visible()) {
+  @if (smallScreen() && !collapsed()) {
+    <div class="modal-backdrop" animate.leave="backdrop-leave" (click)="toggleCollapse()"></div>
+  }
+  <nav
+    tabindex="-1"
+    class="bg-base-1 focus-sub-inside"
+    [class.expanded]="!collapsed()"
+    [siSkipLinkTarget]="skipLinkNavigationLabel()"
+    [class.text-only]="textOnly()"
+  >
+    <div class="collapse-toggle ms-auto">
+      <div class="mobile-drawer focus-inside">
+        <button
+          type="button"
+          class="btn btn-icon toggle-button"
+          [class.btn-primary-ghost]="chipMode()"
+          [class.btn-tertiary-ghost]="!chipMode()"
+          [attr.aria-label]="toggleButtonText() | translate"
+          [attr.aria-expanded]="!collapsed()"
+          (click)="toggleCollapse()"
+        >
+          <si-icon class="flip-rtl" [icon]="toggleIcon()" />
+        </button>
+      </div>
+    </div>
+    @if (inlineCollapse() && activeItem(); as item) {
+      <div
+        class="chip"
+        [class.chip-visible]="collapsed()"
+        [attr.inert]="collapsed() ? null : ''"
+        [attr.aria-hidden]="collapsed() ? null : 'true'"
+      >
+        @if (chipPortalAttached()) {
+          <ng-container [cdkPortalOutlet]="item.hostPortal" />
+        }
+      </div>
+      <ng-container #flyoutAnchorHost />
+    }
+    <div
+      class="nav-content"
+      [attr.inert]="chipMode() ? '' : null"
+      [attr.aria-hidden]="chipMode() ? 'true' : null"
+    >
+      <ng-content select="si-navbar-vertical-next-search" />
+      <ng-content select="si-navbar-vertical-next-items" />
+      <ng-content select="si-navbar-vertical-next-footer-items" />
+    </div>
+  </nav>
+  @if (inlineCollapse()) {
+    <div class="toggle-placeholder" aria-hidden="true"></div>
+  }
+}
+<main
+  class="si-layout-inner focus-none"
+  tabindex="-1"
+  [siSkipLinkTarget]="skipLinkMainContentLabel()"
+>
+  <ng-content />
+</main>

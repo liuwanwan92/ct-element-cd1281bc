@@ -1,0 +1,377 @@
+/**
+ * Copyright (c) Siemens 2016 - 2026
+ * SPDX-License-Identifier: MIT
+ */
+import type { Page } from '@playwright/test';
+
+import { expect, test } from '../../support/test-helpers';
+
+test.describe('dashboard', () => {
+  const example = 'dashboard';
+  const customCatalog = 'custom-catalog';
+
+  test(example, async ({ page, si }) => {
+    await si.visitExample(example, undefined);
+    await expect(page.getByRole('heading', { name: 'Sample Dashboard' })).toBeVisible();
+    await si.runVisualAndA11yTests('normal');
+  });
+
+  test(example + ' tablet', async ({ page, si }) => {
+    await page.setViewportSize({ width: 768, height: 1500 });
+    await si.visitExample(example, false);
+    await expect(page.getByRole('heading', { name: 'Sample Dashboard' })).toBeVisible();
+    await si.runVisualAndA11yTests('tablet');
+  });
+
+  test(example + ' mobile', async ({ page, si }) => {
+    await page.setViewportSize({ width: 375, height: 1500 });
+    await si.visitExample(example, false);
+    await expect(page.getByRole('heading', { name: 'Sample Dashboard' })).toBeVisible();
+    await si.runVisualAndA11yTests('mobile');
+  });
+
+  test(example + 'edit', async ({ page, si }) => {
+    await si.visitExample(example, undefined);
+    await openWidgetCatalog(page);
+    await expect(page.getByText('Hello World')).toBeVisible();
+    const stepName = test.info().project.metadata.isESM ? 'esm-edit' : 'edit';
+    await si.runVisualAndA11yTests(stepName);
+  });
+
+  test(example + 'empty', async ({ page, si }) => {
+    await si.visitExample(example, undefined);
+    await openWidgetCatalog(page);
+    const search = page.getByPlaceholder('Search widget');
+    await expect(search).toBeVisible();
+    await search.fill('empty');
+    await expect(page.getByText('No widgets available.')).toBeVisible();
+    await si.runVisualAndA11yTests('empty');
+  });
+
+  test(example + 'helloWorld', async ({ page, si }) => {
+    await si.visitExample(example, undefined);
+    await openWidgetCatalog(page);
+
+    const helloWorld = page.getByRole('option', {
+      name: 'Hello World'
+    });
+    await helloWorld.click();
+    const next = page.getByText('Next', {
+      exact: true
+    });
+    await next.click();
+    await page.waitForTimeout(1000); // Wait for 1 second to allow the page to stabilize
+
+    const title = page.getByRole('textbox', { name: 'Title' });
+    const addBtn = page.getByText('Add', {
+      exact: true
+    });
+    await expect(addBtn).not.toBeDisabled();
+    await title.fill('');
+    await expect(addBtn).toBeDisabled();
+
+    await title.fill('Dashboard World');
+    await si.runVisualAndA11yTests('hello-world-editor');
+    await addBtn.click();
+
+    await page.waitForTimeout(1000);
+    await expect(page.getByText('Dashboard World', { exact: true })).toBeVisible();
+
+    await page.getByText('Dashboard World', { exact: true }).scrollIntoViewIfNeeded();
+
+    await si.runVisualAndA11yTests('hello-world');
+  });
+
+  test(example + 'editor wizard', async ({ page, si }) => {
+    await si.visitExample(example, undefined);
+    await openWidgetCatalog(page);
+
+    const contact = page.getByRole('option', {
+      name: 'Add a contact card to your dashboard.'
+    });
+
+    await expect(contact).toBeVisible();
+    await expect(contact).not.toHaveClass(/active/);
+
+    await contact.click();
+    await expect(contact).toHaveClass(/active/);
+
+    const next = page.getByText('Next', {
+      exact: true
+    });
+    await next.click();
+    await page.waitForTimeout(1000); // Wait for 1 second to allow the page to stabilize
+
+    const nextStepBtn = page.getByText('Next', {
+      exact: true
+    });
+    await expect(nextStepBtn).toBeVisible();
+    await expect(nextStepBtn).toBeDisabled();
+    await si.runVisualAndA11yTests('contact-editor-step-1');
+
+    const firstName = page.getByRole('textbox', { name: 'First Name' });
+    const lastName = page.getByRole('textbox', { name: 'Last Name' });
+    await firstName.focus();
+    await firstName.fill('Lorem Ipsum');
+    await lastName.focus();
+    await lastName.fill('Dolor Sit');
+    await lastName.press('Tab');
+    await expect(nextStepBtn).not.toBeDisabled();
+    await nextStepBtn.click();
+    await expect(page.getByText('Company Information')).toBeVisible();
+
+    const addBtn = page.getByText('Add', {
+      exact: true
+    });
+
+    await expect(addBtn).toBeDisabled();
+
+    await si.runVisualAndA11yTests('contact-editor-step-2');
+    const jobTitle = page.getByRole('textbox', { name: 'Job title' });
+    await jobTitle.fill('Software Engineer');
+
+    await expect(addBtn).not.toBeDisabled();
+    await addBtn.click();
+
+    await page
+      .locator('si-widget-host', {
+        hasText: 'Lorem Ipsum Dolor Sit'
+      })
+      .scrollIntoViewIfNeeded();
+
+    await si.runVisualAndA11yTests('contact-widget');
+  });
+
+  test(example + ' delete', async ({ page, si }) => {
+    await si.visitExample(example, undefined);
+    await expect(page.getByLabel('Edit')).toBeVisible();
+    const editBtn = page.getByLabel('Edit');
+    await editBtn.click();
+    const pieChart = page.locator('si-dashboard-card').filter({ hasText: 'Pie Chart' });
+    await pieChart.getByLabel('Remove').click();
+    await page.waitForTimeout(100);
+    await expect(page.locator('si-delete-confirmation-dialog')).toBeVisible();
+    await si.waitForAllAnimationsToComplete();
+    await si.runVisualAndA11yTests('delete-confirmation-dialog');
+
+    const deleteBtn = page.locator('si-delete-confirmation-dialog').getByText('Remove', {
+      exact: true
+    });
+    await deleteBtn.click();
+    await expect(page.locator('.modal-backdrop')).not.toBeVisible();
+    await expect(page.getByText('Pie Chart', { exact: true })).not.toBeVisible();
+
+    await si.waitForAllAnimationsToComplete();
+    await si.runVisualAndA11yTests('delete');
+  });
+
+  test(customCatalog, async ({ page, si }) => {
+    await si.visitExample(customCatalog, undefined);
+    await expect(page.getByText('Your own dashboard')).toBeVisible();
+    await si.runVisualAndA11yTests('custom-catalog');
+  });
+
+  test(example + ' federated widgets', async ({ page, si }) => {
+    await si.visitExample(example, undefined);
+
+    // The widget names vary based on ESM mode
+    const isESM = test.info().project.metadata.isESM;
+    const downloadWidgetName = isESM
+      ? 'Download (native-federation)'
+      : 'Download (module-federation)';
+    const uploadWidgetName = isESM
+      ? 'Upload (module-federation on native-federation shell)'
+      : 'Upload (module-federation)';
+
+    // Add Download widget
+    await openWidgetCatalog(page);
+    const downloadWidget = page.getByRole('option', {
+      name: downloadWidgetName
+    });
+    await expect(downloadWidget).toBeVisible();
+    await downloadWidget.click();
+    const addBtn = page.getByText('Add', { exact: true });
+    await expect(addBtn).not.toBeDisabled();
+    await addBtn.click();
+    await expect(page.locator('si-widget-host', { hasText: 'Download' })).toBeVisible();
+
+    await expect(page.getByText('Add widget')).toBeVisible();
+    const addWidgetBtn = page.getByText('Add widget');
+    await addWidgetBtn.click();
+
+    // Add Upload widget
+    const uploadWidget = page.getByRole('option', {
+      name: uploadWidgetName
+    });
+    await expect(uploadWidget).toBeVisible();
+    await uploadWidget.click();
+    const addBtn2 = page.getByText('Add', { exact: true });
+    await expect(addBtn2).not.toBeDisabled();
+    await addBtn2.click();
+    await expect(page.locator('si-widget-host', { hasText: 'Upload' })).toBeVisible();
+
+    // Scroll to show both widgets
+    const uploadWidgetHost = page.locator('si-widget-host', {
+      hasText: 'Upload'
+    });
+    await uploadWidgetHost.scrollIntoViewIfNeeded();
+
+    const stepName = isESM ? 'native-federation-widgets' : 'module-federation-widgets';
+    await si.runVisualAndA11yTests(stepName);
+  });
+
+  test(example + ' cancel restores auto-positioned layout', async ({ page, si }) => {
+    await si.visitExample(example, undefined);
+    await expect(page.getByRole('heading', { name: 'Sample Dashboard' })).toBeVisible();
+
+    // Record original bounding boxes of all widgets keyed by item-id
+    const widgets = page.locator('si-widget-host');
+    const count = await widgets.count();
+    const originalBoxes: Record<string, { x: number; y: number }> = {};
+    for (let i = 0; i < count; i++) {
+      const widget = widgets.nth(i);
+      const itemId = await widget.getAttribute('item-id');
+      expect(itemId).toBeTruthy();
+      const box = await widget.boundingBox();
+      expect(box).toBeTruthy();
+      originalBoxes[itemId!] = { x: Math.round(box!.x), y: Math.round(box!.y) };
+    }
+
+    // Enter edit mode
+    const editBtn = page.getByLabel('Edit');
+    await editBtn.click();
+    await expect(page.getByText('Cancel')).toBeVisible();
+
+    // Resize the Pie Chart widget by dragging the bottom-right resize handle to the left
+    const pieChart = page.locator('si-widget-host', { hasText: 'Pie Chart' });
+    await pieChart.hover();
+    const resizeHandle = pieChart.locator('.ui-resizable-se');
+    const handleBox = await resizeHandle.boundingBox();
+    expect(handleBox).toBeTruthy();
+    const startX = handleBox!.x + handleBox!.width / 2;
+    const startY = handleBox!.y + handleBox!.height / 2;
+    await page.mouse.move(startX, startY);
+    await page.mouse.down();
+    await page.mouse.move(startX - 100, startY);
+    await page.mouse.up();
+
+    // Move the Full Speed widget towards Pie Chart by dragging its overlay to the left
+    const fullSpeed = page.locator('si-widget-host', { hasText: 'Full Speed' });
+    await fullSpeed.scrollIntoViewIfNeeded();
+    const fullSpeedDraggable = fullSpeed.locator('.draggable-overlay');
+    const dragBox = await fullSpeedDraggable.boundingBox();
+    expect(dragBox).toBeTruthy();
+    const dragStartX = dragBox!.x + dragBox!.width / 2;
+    const dragStartY = dragBox!.y + dragBox!.height / 2;
+    await page.mouse.move(dragStartX, dragStartY);
+    await page.mouse.down();
+    await page.mouse.move(dragStartX - 150, dragStartY, { steps: 10 });
+    await page.mouse.up();
+
+    // Cancel the edit
+    await page.getByText('Cancel', { exact: true }).click();
+    // count 1: the dashboard edit button is visible, all c-a-b edit buttons are hidden
+    await expect(page.getByLabel('Edit')).toHaveCount(1);
+
+    // Scroll the widgets container to top before verifying positions
+    await page.locator('.si-dashboard-content').evaluate(el => el.scrollTo(0, 0));
+
+    // Verify all widgets returned to their original positions
+    for (const [itemId, expectedBox] of Object.entries(originalBoxes)) {
+      await expect(page.locator(`si-widget-host[item-id="${itemId}"]`)).toHaveBoundingBox(
+        expectedBox
+      );
+    }
+  });
+
+  test(example + ' web-component note widget', async ({ page, si }) => {
+    await si.visitExample(example, undefined);
+    await openWidgetCatalog(page);
+
+    const noteWidget = page.getByRole('option', {
+      name: 'Note (web-component)'
+    });
+    await expect(noteWidget).toBeVisible();
+    await noteWidget.click();
+
+    const next = page.getByText('Next', { exact: true });
+    await next.click();
+
+    const addBtn = page.getByText('Add', { exact: true });
+    await expect(addBtn).toBeVisible();
+    await expect(addBtn).not.toBeDisabled();
+    await addBtn.click();
+
+    const widgetHost = page.locator('si-widget-host', { hasText: 'Note (web-component)' });
+    await expect(widgetHost).toBeVisible();
+    await widgetHost.scrollIntoViewIfNeeded();
+
+    await si.runVisualAndA11yTests('web-component-note-widget');
+  });
+
+  test(example + ' weather widget preplaced', async ({ page, si }) => {
+    await si.visitExample(example, undefined);
+    const weatherHost = page.locator('si-widget-host', { hasText: 'Weather' }).first();
+    await weatherHost.scrollIntoViewIfNeeded();
+    await expect(weatherHost.locator('.si-weather-widget-temperature')).toBeVisible();
+    await si.runVisualAndA11yTests('weather-preplaced');
+  });
+
+  test(example + ' weather widget tablet', async ({ page, si }) => {
+    await page.setViewportSize({ width: 768, height: 1600 });
+    await si.visitExample(example, false);
+    const weatherHost = page.locator('si-widget-host', { hasText: 'Weather' }).first();
+    await weatherHost.scrollIntoViewIfNeeded();
+    await expect(weatherHost.locator('.si-weather-widget-temperature')).toBeVisible();
+    await si.runVisualAndA11yTests('weather-tablet');
+  });
+
+  test(example + ' weather widget editor', async ({ page, si }) => {
+    await si.visitExample(example, undefined);
+    await openWidgetCatalog(page);
+
+    const weatherOption = page.getByRole('option', {
+      name: /Weather/i
+    });
+    await expect(weatherOption).toBeVisible();
+    await weatherOption.click();
+
+    const next = page.getByText('Next', { exact: true });
+    await next.click();
+    // Wait for the editor's live preview to render the today block.
+    await expect(page.locator('.si-weather-widget-temperature').first()).toBeAttached();
+    // And for the Add button (only present once the editor wizard is ready).
+    await expect(page.getByText('Add', { exact: true })).toBeVisible();
+    await si.runVisualAndA11yTests('weather-editor');
+
+    const locationInput = page.getByRole('textbox', { name: /^Location/ });
+    await expect(locationInput).toBeVisible();
+    await locationInput.fill('Munich');
+
+    const temperatureInput = page.getByRole('textbox', { name: 'Temperature', exact: true });
+    await temperatureInput.fill('19°');
+
+    const addBtn = page.getByText('Add', { exact: true });
+    await expect(addBtn).not.toBeDisabled();
+    await addBtn.click();
+
+    // Confirm the new weather instance landed on the dashboard with the
+    // user-supplied temperature.
+    const newWeatherHost = page
+      .locator('si-widget-host')
+      .filter({ has: page.locator('.si-weather-widget-temperature', { hasText: '19°' }) })
+      .first();
+    await newWeatherHost.scrollIntoViewIfNeeded();
+    await expect(newWeatherHost).toBeVisible();
+    await si.runVisualAndA11yTests('weather-added');
+  });
+
+  const openWidgetCatalog = async (page: Page): Promise<void> => {
+    await expect(page.getByLabel('Edit')).toBeVisible();
+    const editBtn = page.getByLabel('Edit');
+    await editBtn.click();
+    await expect(page.getByText('Add widget')).toBeVisible();
+    const addWidgetBtn = page.getByText('Add widget');
+    await addWidgetBtn.click();
+  };
+});

@@ -1,0 +1,88 @@
+- text: Heading
+- button "Toggle"
+- list:
+  - listitem:
+    - text: /Today \d+:\d+ Title Description/
+    - button "Action"
+  - listitem:
+    - text: /Today \d+:\d+ Title Description/
+    - button "Action"
+  - listitem:
+    - text: /Today \d+:\d+ Title Description/
+    - button "Action"
+  - listitem:
+    - text: /Today \d+:\d+ Title Description/
+    - button "Action"
+- link "Home":
+  - /url: "#/"
+- text: Heading
+- list:
+  - listitem:
+    - text: /Today \d+:\d+ Title Description/
+    - button "Expand actions"
+  - listitem:
+    - text: /Today \d+:\d+ Title Description/
+    - button "Expand actions"
+  - listitem:
+    - text: /Today \d+:\d+ Title Description/
+    - button "Redo"
+  - listitem:
+    - text: /Today \d+:\d+ Title Description/
+    - button "Expand actions"
+- button "Do something"
+- text: Heading
+- list:
+  - listitem:
+    - text: /Today \d+:\d+ Title/
+    - button "Expand actions"
+  - listitem:
+    - text: /Today \d+:\d+ Title/
+    - button "Expand actions"
+  - listitem:
+    - text: /Today \d+:\d+ Title/
+    - button "Redo"
+  - listitem:
+    - text: /Today \d+:\d+ Title/
+    - button "Expand actions"
+- text: Heading
+- button "Toggle"
+- list:
+  - listitem:
+    - text: /Today \d+:\d+ Title Description/
+    - button "Action"
+  - listitem:
+    - text: /Today \d+:\d+ Title Description/
+    - button "Action"
+  - listitem:
+    - text: /Today \d+:\d+ Title Description/
+    - button "Action"
+  - listitem:
+    - text: /Today \d+:\d+ Title Description/
+    - button "Action"
+- link "Home":
+  - /url: "#/"
+- text: Heading
+- list:
+  - listitem:
+    - text: Just now Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis
+    - link "Export":
+      - /url: https://element.siemens.io
+  - listitem:
+    - text: /Today \d+:\d+ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua\. Ut enim ad minim veniam, quis/
+    - link "Export":
+      - /url: https://element.siemens.io
+  - listitem: /Today \d+:\d+ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua\. Ut enim ad minim veniam, quis/
+- button "Do something"
+- text: Heading
+- list:
+  - listitem: /Today \d+:\d+ Title/
+  - listitem:
+    - text: /Today \d+:\d+ Title/
+    - button "Copy"
+  - listitem: /Today \d+:\d+ Title/
+  - listitem:
+    - text: /Yesterday \d+:\d+ Title/
+    - link "Home":
+      - /url: "#/"
+  - listitem: /Yesterday \d+:\d+ Title/
+  - listitem: /Yesterday \d+:\d+ Title/

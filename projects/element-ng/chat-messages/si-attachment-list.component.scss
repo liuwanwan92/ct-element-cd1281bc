@@ -1,0 +1,53 @@
+@use 'sass:map';
+@use '@siemens/element-theme/src/styles/variables';
+
+:host {
+  --attachment-list-bg: transparent;
+  --attachment-name-color: #{variables.$element-text-secondary};
+}
+
+.attachment-item {
+  border-radius: variables.$element-radius-2;
+  overflow: hidden;
+  background-color: var(--attachment-list-bg);
+  color: var(--attachment-name-color);
+  border: 1px solid variables.$element-ui-4;
+}
+
+.attachment-main {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  margin: 0;
+  inline-size: 100%;
+  text-align: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.attachment-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: variables.$element-text-primary;
+}
+
+.attachment-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 0;
+
+  .attachment-name {
+    line-height: 1.2;
+  }
+
+  .attachment-size {
+    line-height: 1;
+  }
+}
+
+.expand-button {
+  border-radius: variables.$element-radius-2;
+}

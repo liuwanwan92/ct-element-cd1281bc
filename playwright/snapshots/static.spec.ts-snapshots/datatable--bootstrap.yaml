@@ -1,0 +1,68 @@
+- table:
+  - rowgroup:
+    - row "all selected Expand all Type Data point Quality Mode Event Value":
+      - columnheader "all selected":
+        - checkbox "all selected"
+      - columnheader "Expand all":
+        - button "Expand all"
+      - columnheader "Type"
+      - columnheader "Data point"
+      - columnheader "Quality"
+      - columnheader "Mode"
+      - columnheader "Event"
+      - columnheader "Value"
+  - rowgroup:
+    - row /selected open dropdown Cooling coil device mode B1'Flr_1'RSegm1'HVAC \d+%/:
+      - cell "selected":
+        - checkbox "selected"
+      - cell "open dropdown":
+        - button "open dropdown"
+      - cell
+      - cell "Cooling coil device mode B1'Flr_1'RSegm1'HVAC"
+      - cell
+      - cell
+      - cell
+      - cell /\d+%/:
+        - textbox "value" [disabled]
+    - row "selected open dropdown Cooling coil cooling request Control Mode":
+      - cell "selected":
+        - checkbox "selected"
+      - cell "open dropdown":
+        - button "open dropdown"
+      - cell
+      - cell "Cooling coil cooling request"
+      - cell
+      - cell
+      - cell
+      - cell "Control Mode":
+        - combobox "value" [disabled]:
+          - option "Control Mode" [selected]
+    - row /selected open dropdown Cooling coil dehumidification request \d+%/:
+      - cell "selected":
+        - checkbox "selected"
+      - cell "open dropdown":
+        - button "open dropdown"
+      - cell
+      - cell "Cooling coil dehumidification request"
+      - cell
+      - cell
+      - cell
+      - cell /\d+%/:
+        - textbox "value" [disabled]
+    - row /selected open dropdown Cooling coil available for cooling \d+%/:
+      - cell "selected":
+        - checkbox "selected"
+      - cell "open dropdown":
+        - button "open dropdown"
+      - cell
+      - cell "Cooling coil available for cooling"
+      - cell
+      - cell
+      - cell
+      - cell /\d+%/:
+        - textbox "value" [disabled]
+- text: Settings Condensed rows
+- checkbox "Check to apply the table-sm class for condensed row height."
+- text: Check to apply the table-sm class for condensed row height. Hoverable rows
+- checkbox "Check to apply the table-hover class."
+- text: Check to apply the table-hover class.

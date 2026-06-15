@@ -1,0 +1,38 @@
+@use 'sass:map';
+@use '@siemens/element-theme/src/styles/all-variables';
+
+:host {
+  flex: none;
+  inline-size: 100%;
+  overflow: hidden;
+
+  &:empty {
+    display: none;
+  }
+
+  &,
+  .title-subgroup {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
+    > .nav-link {
+      min-inline-size: auto;
+    }
+  }
+
+  .si-details-header-title {
+    display: flex;
+    align-items: center;
+    padding-block: all-variables.$nav-link-padding-y;
+  }
+
+  .si-details-header-back {
+    isolation: isolate; // Otherwise the bottom outline of the button is not visible on focus without hover.
+  }
+
+  ::ng-deep si-menu-bar si-menu-item {
+    block-size: auto;
+    margin-block-end: 2px; // So it's centered with the bottom line
+  }
+}

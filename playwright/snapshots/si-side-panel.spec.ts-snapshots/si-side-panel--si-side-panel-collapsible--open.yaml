@@ -1,0 +1,58 @@
+- paragraph: Cooling coil
+- menubar:
+  - menuitem "Path"
+  - menuitem "Edit"
+  - menuitem "Toggle"
+- button "Enter fullscreen"
+- button "Toggle"
+- button "Out of Service"
+- button "Event source active, ack"
+- textbox "Search..."
+- button "Properties 5" [expanded]
+- region "Properties 5": And here we have some content
+- button "Documents"
+- region "Documents"
+- button "Graphics"
+- region "Graphics"
+- banner:
+  - link "Siemens logo":
+    - /url: "#/"
+  - heading "Side panel collapsible" [level=1]
+  - button "Layout"
+  - button "Help"
+- button "Toggle side panel"
+- button "Close"
+- group "Size toggle button group":
+  - radio "Regular" [checked]
+  - text: ""
+  - radio "Wide"
+  - text: ""
+  - radio "Extended"
+  - text: ""
+- group "Display mode toggle button group":
+  - radio "Overlay" [checked]
+  - text: ""
+  - radio "Navigate"
+  - text: ""
+- group "Mode toggle button group":
+  - radio "Over" [checked]
+  - text: ""
+  - radio "Scroll"
+  - text: ""
+- separator
+- heading "Collapsible side panel" [level=2]
+- paragraph:
+  - text: This example demonstrates a
+  - code: collapsible
+  - text: side panel with mobile support enabled. The panel can be collapsed to a minimal width while maintaining visibility of key navigation elements.
+- paragraph:
+  - code: "Over:"
+  - text: Panel overlays content for temporary interactions.
+  - code: "Scroll:"
+  - text: Panel pushes content aside for persistent workflows.
+  - code: "Regular (390px):"
+  - text: Standard width for navigation and settings.
+  - code: "Wide (500px):"
+  - text: Expanded width for complex forms and content.
+  - code: "Extended (Responsive):"
+  - text: Adaptive width scaling from mobile full-width to desktop 912px max.

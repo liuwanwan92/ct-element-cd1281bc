@@ -1,0 +1,13 @@
+- button "Primary"
+- button "Secondary"
+- button "Secondary"
+- button "Secondary"
+- button "Tertiary"
+- button "Warning"
+- button "Danger"
+- button "Default"
+- button "clock"
+- button "clock"
+- text: Control panel
+- checkbox "Toggle loading"
+- text: Toggle loading

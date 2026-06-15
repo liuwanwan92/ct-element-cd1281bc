@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "outDir": "../../out-tsc/spec",
+    "lib": ["es2024", "dom", "esnext.disposable"],
+    "types": [
+      "vitest/globals",
+      "vitest/browser",
+      "node",
+      "@siemens/element-translate-ng/localize-types"
+    ]
+  },
+  "exclude": ["**/schematics/**"],
+  "include": ["**/*.spec.ts", "**/*.d.ts", "**/testing/**/*.ts"]
+}

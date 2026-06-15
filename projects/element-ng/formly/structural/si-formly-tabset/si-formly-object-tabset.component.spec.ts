@@ -1,0 +1,95 @@
+/**
+ * Copyright (c) Siemens 2016 - 2026
+ * SPDX-License-Identifier: MIT
+ */
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { FormRecord } from '@angular/forms';
+import { By } from '@angular/platform-browser';
+import { FormlyFieldConfig, FormlyFormOptions, FormlyModule } from '@ngx-formly/core';
+
+import { SiFormlyObjectTabsetComponent } from './si-formly-object-tabset.component';
+
+@Component({
+  selector: 'si-formly-test',
+  imports: [FormlyModule],
+  template: `<formly-form
+    [form]="form"
+    [fields]="fields()"
+    [model]="model()"
+    [options]="options()"
+  /> `,
+  changeDetection: ChangeDetectionStrategy.OnPush
+})
+class FormlyTestComponent {
+  readonly form = new FormRecord({});
+  readonly fields = signal<FormlyFieldConfig[]>([]);
+  readonly model = signal<any>({});
+  readonly options = signal<FormlyFormOptions>({});
+}
+
+describe('formly tabset type', () => {
+  let fixture: ComponentFixture<FormlyTestComponent>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [
+        FormlyModule.forRoot({
+          types: [
+            {
+              name: 'tabset',
+              component: SiFormlyObjectTabsetComponent
+            }
+          ]
+        })
+      ]
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(FormlyTestComponent);
+  });
+
+  it('should have created tabset', () => {
+    const componentInstance = fixture.componentInstance;
+    componentInstance.options.set({
+      formState: {
+        selectedTabIndex: 1
+      }
+    });
+    componentInstance.fields.set([
+      {
+        key: 'tabset',
+        type: 'tabset',
+        fieldGroup: [
+          {
+            template: '<div><h1>t0</h1></div>',
+            props: {
+              label: 't0'
+            }
+          },
+          {
+            template: '<div><h1>t1</h1></div>',
+            props: {
+              label: 't1'
+            }
+          },
+          {
+            template: '<div><h1>t2</h1></div>',
+            props: {
+              label: 't2'
+            }
+          }
+        ]
+      }
+    ]);
+    fixture.detectChanges();
+    const tabsContainer = fixture.debugElement.query(By.css('si-tabset'));
+    expect(tabsContainer).toBeTruthy();
+    const tabs = tabsContainer.queryAll(By.css('si-tab'));
+    expect(tabs).toBeTruthy();
+    expect(tabs.length).toEqual(3);
+
+    const activeTabContent = tabsContainer.query(By.css('.tab-content'));
+    expect(activeTabContent).toBeTruthy();
+    expect(activeTabContent.nativeElement).toHaveTextContent('t1');
+  });
+});

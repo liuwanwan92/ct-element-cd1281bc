@@ -1,0 +1,21 @@
+/**
+ * Copyright (c) Siemens 2016 - 2026
+ * SPDX-License-Identifier: MIT
+ */
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { SiDatepickerDirective, SiCalendarButtonComponent } from '@siemens/element-ng/datepicker';
+import { SiFormItemComponent } from '@siemens/element-ng/form';
+
+@Component({
+  selector: 'app-sample',
+  imports: [FormsModule, SiDatepickerDirective, SiCalendarButtonComponent, SiFormItemComponent],
+  templateUrl: './si-datepicker-input.html',
+  changeDetection: ChangeDetectionStrategy.OnPush
+})
+export class SampleComponent {
+  date = new Date('2022-03-12');
+  validationDate = new Date('2022-03-12');
+  minDate = new Date('2022-03-12T05:30:00');
+  maxDate = new Date('2022-06-12T18:00:00');
+}

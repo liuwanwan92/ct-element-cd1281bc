@@ -1,0 +1,110 @@
+<div class="has-navbar-fixed-top">
+  <si-application-header>
+    <si-header-brand>
+      <a routerLink="/" siHeaderLogo></a>
+      <h1 class="application-name">Navbar Vertical Next Example</h1>
+    </si-header-brand>
+  </si-application-header>
+
+  <si-navbar-vertical-next
+    stateId="navbar-vertical-next-with-icons"
+    toggleButtonText="Toggle"
+    [alwaysFlyout]="alwaysFlyout"
+    [inlineCollapse]="inlineCollapse"
+  >
+    <si-navbar-vertical-next-search placeholder="Search..." />
+    <si-navbar-vertical-next-items>
+      <a si-navbar-vertical-next-item routerLink="home" routerLinkActive icon="element-home">
+        Home
+      </a>
+      <si-navbar-vertical-next-header>Modules</si-navbar-vertical-next-header>
+      <a si-navbar-vertical-next-item routerLink="energy" routerLinkActive icon="element-trend">
+        Energy &amp; sustainability
+      </a>
+      <button
+        type="button"
+        si-navbar-vertical-next-item
+        icon="element-user-group"
+        [siNavbarVerticalNextGroupTriggerFor]="userManagement"
+      >
+        User management
+      </button>
+      <a
+        si-navbar-vertical-next-item
+        routerLink="coverage"
+        routerLinkActive
+        icon="element-diagnostic"
+      >
+        Test coverage
+      </a>
+      <si-navbar-vertical-next-divider />
+      <button
+        type="button"
+        si-navbar-vertical-next-item
+        icon="element-document"
+        stateId="documentation"
+        [siNavbarVerticalNextGroupTriggerFor]="documentation"
+      >
+        Documentation
+      </button>
+      <button
+        type="button"
+        si-navbar-vertical-next-item
+        icon="element-warning"
+        (click)="logEvent('Callback for action called')"
+      >
+        Action
+      </button>
+    </si-navbar-vertical-next-items>
+    <si-navbar-vertical-next-footer-items>
+      <a
+        si-navbar-vertical-next-item
+        routerLink="configuration"
+        routerLinkActive
+        icon="element-parameter"
+      >
+        Configuration
+      </a>
+    </si-navbar-vertical-next-footer-items>
+
+    <div class="si-layout-main-padding">
+      <div class="si-layout-header">
+        <h2 class="si-layout-title si-layout-top-element">Here is a title</h2>
+      </div>
+      <router-outlet />
+      <div class="card p-5 mt-8 e2e-ignore">
+        <div class="card-header">Control panel</div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-sm-auto">
+              <si-form-item label="Always flyout">
+                <input type="checkbox" class="form-check-input" [(ngModel)]="alwaysFlyout" />
+              </si-form-item>
+            </div>
+            <div class="col-sm-auto">
+              <si-form-item label="Inline collapse">
+                <input type="checkbox" class="form-check-input" [(ngModel)]="inlineCollapse" />
+              </si-form-item>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </si-navbar-vertical-next>
+</div>
+
+<ng-template #userManagement>
+  <si-navbar-vertical-next-group routerLinkActive>
+    <a si-navbar-vertical-next-item routerLink="subItem" routerLinkActive> Sub item </a>
+    <a si-navbar-vertical-next-item routerLink="subItem2" routerLinkActive> Sub item 2 </a>
+    <a si-navbar-vertical-next-item routerLink="subItem3" routerLinkActive> Sub item 3 </a>
+  </si-navbar-vertical-next-group>
+</ng-template>
+
+<ng-template #documentation>
+  <si-navbar-vertical-next-group routerLinkActive>
+    <a si-navbar-vertical-next-item routerLink="subItem4" routerLinkActive> Sub item 4 </a>
+    <a si-navbar-vertical-next-item routerLink="subItem5" routerLinkActive> Sub item 5 </a>
+    <a si-navbar-vertical-next-item routerLink="subItem6" routerLinkActive> Sub item 6 </a>
+  </si-navbar-vertical-next-group>
+</ng-template>
